@@ -309,20 +309,18 @@ body #academic-content heading:first-of-type {margin-top:0}
 .paper-key path {transform-origin:12px 12px}
 
 @keyframes key-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
-@keyframes key-turn {from {transform:rotate(-90deg) scale(.75)} to {transform:none}}
 @keyframes key-pulse {0%,100% {transform:scale(1)} 45% {transform:scale(1.24)}}
 @media(prefers-reduced-motion:no-preference) {
-  .paper-key.show-symbols li:first-child path,.paper-key li:first-child:hover path {stroke-dasharray:1;animation:key-draw .55s ease-out}
-  .paper-key.show-symbols li:nth-child(2) path,.paper-key li:nth-child(2):hover path {animation:key-turn .65s var(--ease)}
-  .paper-key.show-symbols li:last-child path,.paper-key li:last-child:hover path {animation:key-pulse .6s ease-in-out}
-  .paper-key.show-symbols li:nth-child(2) path {animation-delay:.12s}
-  .paper-key.show-symbols li:last-child path {animation-delay:.24s}
+  .paper-key.show-symbols li:first-child path,.paper-key li:first-child:hover path {animation:key-pulse .6s ease-in-out}
+  .paper-key.show-symbols li:last-child path,.paper-key li:last-child:hover path {stroke-dasharray:1;animation:key-draw .55s ease-out}
+  .paper-key.show-symbols li:last-child path {animation-delay:.12s}
 }
 @media(max-width:600px) {
   .paper-key {font-size:13px;gap:7px 14px;margin:10px 0 12px}
   .paper-key li {gap:5px}
   .paper-key svg {width:16px;height:16px;padding:3px}
 }
+.venue-badge:before {content:"◇ ";font-size:10px}
 .publication-featured .venue-badge:before {content:"◆ ";font-size:10px}
 #tagFilter.tag-filter {display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-start;margin:0 0 3px;padding:4px;border-radius:22px;width:fit-content;max-width:100%;box-sizing:border-box}
 #tagFilter .tag-btn {margin:0;border:0;box-shadow:none;padding:9px 12px;font:500 13px/1.4 var(--site-font);color:var(--secondary);background:none;border-radius:99px;transition:background .2s,color .2s,transform .2s}
