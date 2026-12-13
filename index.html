@@ -114,13 +114,14 @@
   <div class="biography">
     <div class="profile-names">
       <h1 id="profile-name">Jing Chen</h1>
+      <button type="button" id="chinese-name" title="Copy my bio in Chinese" aria-label="陈静, copy my bio in Chinese"><span lang="zh-CN">陈静</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
     </div>
     <p>I am a postdoctoral researcher at <a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a> in Sweden, where I also received my Ph.D. in Computer Architecture.</p>
     <p>I work on energy-efficient computing for modern parallel systems, with a focus on task-based runtimes, heterogeneous computing, performance and power modeling, and intelligent scheduling. My research spans OpenMP, CUDA, and SYCL, targeting CPUs, GPUs, and accelerators through adaptive runtime systems and scheduling techniques.</p>
     <p>Currently, I focus on energy-efficient LLM serving with prefill–decode disaggregation on heterogeneous multi-GPU systems, and on energy-aware runtimes that jointly decide task placement and DVFS for multi-GPU task graphs.</p>
   </div>
 </section>
-  <dialog id="intro-story" lang="zh-CN" aria-label="认识 Jing Chen">
+  <dialog id="intro-story" lang="zh-CN" aria-label="认识陈静">
     <div class="intro-sky" aria-hidden="true"><canvas id="intro-flock"></canvas></div>
     <header>
       <div class="intro-track" aria-hidden="true"></div>
@@ -133,7 +134,7 @@
     <div class="intro-scenes" aria-live="polite" aria-atomic="true">
       <section class="work-scene" data-backdrop="intro-dawn" data-seconds="11">
         <img src="images/my/jing-chen.jpg" alt="" width="88" height="88">
-        <h2 lang="en">Jing Chen</h2>
+        <h2 data-en="Jing Chen">陈静</h2>
         <ul class="intro-work">
           <li>
             <h3 data-en="Now">现在</h3>
@@ -170,7 +171,7 @@
         <h2 data-en="Recent results">近期成果</h2>
         <ul class="intro-work">
           <li>
-            <h3 lang="en">SC26 Workshops</h3>
+            <h3 lang="en">ROSS at SC26</h3>
             <p data-en="“Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes”, Chicago, November 2026.">论文 “Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes”，2026 年 11 月，芝加哥。</p>
           </li>
           <li>
@@ -227,7 +228,7 @@
     <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
   </div>
   <ul class="updates">
-    <li class="news-entry"><time class="news-date-badge" datetime="2026-11">Nov. 2026</time><span>Paper at the <span class="news-highlight">SC26 Workshops</span> in Chicago: Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes.</span></li>
+    <li class="news-entry"><time class="news-date-badge" datetime="2026-11">Nov. 2026</time><span><a href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" target="_blank" rel="noopener">Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes</a> at the <span class="news-highlight">ROSS workshop at SC26</span> in Chicago.</span></li>
     <li class="news-entry"><time class="news-date-badge" datetime="2026">2026</time><span><a href="https://doi.org/10.1145/3797905.3807847" target="_blank" rel="noopener">Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes</a> accepted at <span class="news-highlight">ICS 2026</span>.</span></li>
     <li class="news-entry"><time class="news-date-badge" datetime="2025">2025</time><span><a href="https://doi.org/10.1145/3731599.3767701" target="_blank" rel="noopener">ILAN: The Interference- and Locality-Aware NUMA Scheduler</a> at <span class="news-highlight">SC-PMBS 2025</span>.</span></li>
     <li class="news-entry"><time class="news-date-badge" datetime="2024-05">May 2024</time><span>Started as a <span class="news-highlight">postdoctoral researcher</span> at Chalmers University of Technology.</span></li>
@@ -373,6 +374,7 @@
             /* Copy confirmation */
             .toast-message {
               position: fixed;
+              white-space: nowrap;
               top: var(--toast-y, 20px);
               left: var(--toast-x, 50%);
               transform: translate(-50%, -120%);
@@ -463,9 +465,10 @@
               updatePublications();
             });
 
-            function copyText(text, event) {
+            function copyText(text, event, message) {
               const showToast = () => {
                 const toast = document.getElementById('toast');
+                toast.textContent = message;
                 if (event) {
                   const margin = 12;
                   const x = Math.min(Math.max(event.clientX, margin), window.innerWidth - margin);
@@ -499,7 +502,11 @@
 
             document.getElementById('email-copy').addEventListener('click', function(e) {
               e.preventDefault();
-              copyText('chjing@chalmers.se', e);
+              copyText('chjing@chalmers.se', e, 'Email copied');
+            });
+
+            document.getElementById('chinese-name').addEventListener('click', function(e) {
+              copyText('陈静，瑞典查尔姆斯理工大学（Chalmers）博士后研究员，并于该校获得计算机体系结构博士学位。研究面向现代并行系统的高能效计算，关注任务并行运行时、异构计算、性能与功耗建模以及智能调度。目前聚焦异构多 GPU 系统上采用预填充–解码（prefill–decode）分离的高能效大模型推理服务，以及联合决定任务放置与 DVFS 的多 GPU 任务图运行时。', e, 'Chinese bio copied');
             });
 
           </script>
@@ -510,6 +517,20 @@
   <symbol id="resource-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3z M12 17v4M8 21h8 M7 8h10M7 12h4m3 0h3"/></symbol>
 </svg>
           <table id="publications" class="publications-table"><tbody>
+            <tr class="no-figure" data-tags="scheduling,gpu">
+              <td class="paper-year">2026</td>
+              <td>
+                <a class="paper-title" href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" target="_blank" rel="noopener"><papertitle>Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes</papertitle></a> <span class="venue-badge accepted">SC-ROSS 2026</span>
+                <br>
+                <span>Long Cheng</span>,
+                <span>Yicheng Li</span>,
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">International Workshop on Runtime and Operating Systems for Supercomputers</p>
+              <a href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
             <tr class="no-figure publication-featured" data-tags="energy,scheduling,gpu">
               <td class="paper-year">2026</td>
               <td>
@@ -842,7 +863,7 @@
               </div>
             </li>
             <li class="experience-item">
-              <span class="experience-logo experience-tile" aria-hidden="true">NUDT</span>
+              <img class="experience-logo" src="images/experience/nudt.webp" alt="" width="116" height="116" loading="lazy">
               <div class="experience-details">
                 <div class="experience-header">
                   <h3><a href="https://english.nudt.edu.cn/" target="_blank" rel="noopener noreferrer">National University of Defense Technology</a></h3>
@@ -985,7 +1006,7 @@
     </svg>
   </button>
 
-  <div id="toast" class="toast-message" role="status">Email copied</div>
+  <div id="toast" class="toast-message" role="status"></div>
 
   <!-- PDF Modal Overlay -->
   <style>

@@ -260,7 +260,7 @@
   function setLanguage(lang) {
     chinese = lang === 'zh-CN';
     story.lang = lang;
-    story.setAttribute('aria-label', chinese ? '认识 Jing Chen' : 'Meet Jing Chen');
+    story.setAttribute('aria-label', chinese ? '认识陈静' : 'Meet Jing Chen');
     story.querySelector('[data-action=close] b').textContent = chinese ? '跳过' : 'Skip';
     for (const {node,zh} of copy) node.textContent = chinese ? zh : node.dataset.en;
     languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
