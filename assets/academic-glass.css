@@ -406,8 +406,9 @@ body #academic-content heading:first-of-type {margin-top:0}
 #publicationToggle,#more-projects {font:500 14px/1.5 var(--site-font);color:var(--ink);padding:12px 18px;border:1px solid var(--line);border-radius:99px;background:var(--glass);margin:14px auto 0;width:fit-content;transition:transform .2s,box-shadow .2s}
 #more-projects:not([hidden]) {display:block}
 #publicationToggle:hover,#more-projects:hover {transform:translateY(-2px);box-shadow:0 4px 15px #0001}
-/* Neutral text tile. Swap for <img class="experience-logo"> when a logo file is available. */
-.experience-section .experience-tile {display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--secondary);font:600 11px/1 var(--site-font);letter-spacing:-.01em}
+.experience-section .logo-square {border-radius:12px;width:52px;justify-self:center}
+/* Black line art: shown white on the dark page. */
+[data-theme="dark"] .experience-section .logo-mono {filter:invert(1)}
 .experience-section .experience-item {display:grid;grid-template-columns:58px minmax(0,1fr);gap:20px;align-items:center;padding:14px 0}
 .experience-section .experience-logo {width:58px;height:52px;object-fit:contain;transition:transform .25s}
 .experience-section .experience-item:hover .experience-logo {transform:scale(1.06)}
@@ -442,7 +443,7 @@ a.project-row:is(:hover,:focus-visible) .external {transform:translate(3px,-3px)
  .zoom-figure span {opacity:1}
  .experience-section .experience-item {grid-template-columns:40px minmax(0,1fr);gap:13px;align-items:start}
  .experience-section .experience-logo {width:40px;height:40px}
- .experience-section .experience-tile {font-size:8px;border-radius:9px}
+ .experience-section .logo-square {width:40px;border-radius:9px}
  .section-line {flex-wrap:wrap}
 }
 
