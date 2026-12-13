@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="627" viewBox="0 0 1200 627">
+  <title>Jing Chen — Computer Architecture &amp; Systems Optimization</title>
+  <!-- Edit the text here, then run scripts/render_social_preview.sh to update the PNG. -->
+  <style>
+    @font-face {
+      font-family: Outfit;
+      font-weight: 100 900;
+      src: url("../assets/fonts/outfit-latin.woff2") format("woff2");
+    }
+    text {font-family: Outfit, sans-serif; fill: #111}
+    .name {font-size: 82px; font-weight: 600; letter-spacing: -2.4px}
+    .field {font-size: 46px; font-weight: 500; letter-spacing: -1px}
+    .topics {font-size: 28px; font-weight: 400; word-spacing: 2px; fill: #565656}
+    .url {font-size: 25px; font-weight: 400; fill: #686865}
+  </style>
+  <rect width="1200" height="627" fill="#fafaf7"/>
+  <!-- The monogram from images/logo/jc-monogram.svg: one module is 36 px. -->
+  <g transform="translate(134 169) scale(36)" fill="#111">
+    <path d="M8 0H2.293L0 2.293V8H8V7H1V2.707L2.707 1H8Z"/>
+    <path d="M6 2V4.707L4.707 6H3V5H4.293L5 4.293V2Z"/>
+  </g>
+  <!-- The name's capitals start at the top of the mark; the address ends at its base. -->
+  <text class="name" x="498" y="226">Jing Chen, Ph.D.</text>
+  <text class="field" x="500" y="298">Computer Architecture</text>
+  <text class="field" x="500" y="350">&amp; Systems Optimization</text>
+  <text class="topics" x="501" y="402">HPC · GPU Systems · AI Infrastructure</text>
+  <text class="url" x="501" y="457">jingchen95.github.io</text>
+</svg>

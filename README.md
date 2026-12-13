@@ -31,6 +31,7 @@ All of these are in `index.html`. Copy an existing entry and change it.
 - **CV**: replace `files/Jing_Chen_CV.pdf` with a version that has no phone number or street address, then run `scripts/render_cv.sh` to update the pages shown in the CV window. It needs `poppler` and `webp`.
 - **Intro ("Meet me")**: edit the `#intro-story` dialog. It is a silent slideshow with no audio; `data-seconds` sets how long each slide stays. The Chinese text goes in the element and the English text in `data-en`.
 - **Logo**: the JC monogram is in `images/logo/` (dark and light, for reuse elsewhere). `scripts/render_icons.sh` holds its geometry and writes those files and all favicons; small sizes use a simplified version. The header copy in `index.html` is animated in `assets/academic-glass.css`. After changing a favicon, raise `?v=` on the icon links.
+- **Sharing image**: edit the text in `images/social-preview.svg`, then run `scripts/render_social_preview.sh` to update the PNG that LinkedIn, Slack and others show.
 
 ## Deployment
 
