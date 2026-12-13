@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Jing Chen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jing Chen">
+  <meta name="description" content="Jing Chen is a postdoctoral researcher at Chalmers University of Technology, working on energy-efficient computing for modern parallel systems: task-based runtimes, heterogeneous computing, performance and power modeling, and intelligent scheduling.">
+  <link rel="canonical" href="https://jingchen95.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Jing Chen">
+  <meta property="og:description" content="Jing Chen is a postdoctoral researcher at Chalmers University of Technology, working on energy-efficient computing for modern parallel systems: task-based runtimes, heterogeneous computing, performance and power modeling, and intelligent scheduling.">
+  <meta property="og:url" content="https://jingchen95.github.io/">
+  <meta property="og:image" content="https://jingchen95.github.io/images/my/jing-chen.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Portrait of Jing Chen">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jing Chen">
+  <meta name="twitter:description" content="Jing Chen is a postdoctoral researcher at Chalmers University of Technology, working on energy-efficient computing for modern parallel systems: task-based runtimes, heterogeneous computing, performance and power modeling, and intelligent scheduling.">
+  <meta name="twitter:image" content="https://jingchen95.github.io/images/my/jing-chen.jpg">
+  <meta name="twitter:image:alt" content="Portrait of Jing Chen">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" media="(prefers-color-scheme: light)">
+  <link rel="icon" type="image/svg+xml" href="favicon-dark.svg" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="stylesheet.css">
+  <link rel="stylesheet" href="assets/academic-glass.css">
+  <script>
+    // Follow the system theme unless the visitor has chosen one with the toggle.
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('jc-theme'); } catch (_) {}
+      const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : system;
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+  <script defer src="assets/ascii-ocean.js"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="#about" aria-label="Jing Chen — home"><canvas width="96" height="96" aria-hidden="true">JC.</canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research-heading">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects-heading">Projects</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+  </header>
+  <section id="about" class="profile" aria-labelledby="profile-name">
+  <aside>
+    <div class="portrait-frame">
+      <img src="images/my/jing-chen.jpg" width="1024" height="1024" alt="Jing Chen">
+      <nav class="portrait-dock" aria-label="Contact and profiles"><a aria-label="Copy email" data-hint="Copy email" href="mailto:chjing@chalmers.se" id="email-copy" class="email-link" title="Click to copy email">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="m3 7 9 6 9-6"></path>
+                  </svg></a>
+<a aria-label="CV" data-hint="CV" href="files/Jing_Chen_CV.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+                    <path d="M14 2v6h6"></path>
+                    <path d="M8 13h8"></path>
+                    <path d="M8 17h5"></path>
+                  </svg></a>
+<a aria-label="Google Scholar" data-hint="Google Scholar" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
+                    <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
+                  </svg></a>
+<a aria-label="GitHub" data-hint="GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/jingchen95">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+                  </svg></a>
+<a aria-label="LinkedIn" data-hint="LinkedIn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jing-chen-chalmers">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.9 9.9h4.2V21H2.9V9.9Zm6.8 0h4v1.5c.6-1 1.9-1.8 3.7-1.8 3.2 0 4.7 1.9 4.7 5.4v6h-4.2v-5.5c0-1.5-.5-2.5-1.9-2.5-1.4 0-2.1 1-2.1 2.5V21H9.7V9.9Z"></path>
+                  </svg></a>
+</nav>
+    </div>
+    <div class="profile-meta"><a href="mailto:chjing@chalmers.se">chjing@chalmers.se</a>
+    <div class="metrics"><a class="citation-badge" id="citation-badge" href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>citations</span><b></b></a></div>
+    <div class="intro-launch">
+    <button id="intro-play" type="button" aria-haspopup="dialog" aria-controls="intro-story">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="12" fill="currentColor"/>
+        <path fill="var(--page)" d="M9.4 7.9a.65.65 0 0 1 1-.55l6.25 4.1a.65.65 0 0 1 0 1.1l-6.25 4.1a.65.65 0 0 1-1-.55Z"/>
+      </svg>
+      <span lang="en">Meet me</span>
+      <span class="intro-line" aria-hidden="true">
+        <svg viewBox="0 0 64 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path vector-effect="non-scaling-stroke" d="M-64 11 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12"/>
+        </svg>
+      </span>
+      <time datetime="PT52S">0:52</time>
+    </button>
+    </div>
+    </div>
+  </aside>
+  <div class="biography">
+    <div class="profile-names">
+      <h1 id="profile-name">Jing Chen</h1>
+    </div>
+    <p>I am a postdoctoral researcher at <a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a> in Sweden, where I also received my Ph.D. in Computer Architecture.</p>
+    <p>I work on energy-efficient computing for modern parallel systems, with a focus on task-based runtimes, heterogeneous computing, performance and power modeling, and intelligent scheduling. My research spans OpenMP, CUDA, and SYCL, targeting CPUs, GPUs, and accelerators through adaptive runtime systems and scheduling techniques.</p>
+    <p>Currently, I focus on energy-efficient LLM serving with prefill–decode disaggregation on heterogeneous multi-GPU systems, and on energy-aware runtimes that jointly decide task placement and DVFS for multi-GPU task graphs.</p>
+  </div>
+</section>
+  <dialog id="intro-story" lang="zh-CN" aria-label="认识 Jing Chen">
+    <div class="intro-sky" aria-hidden="true"><canvas id="intro-flock"></canvas></div>
+    <header>
+      <div class="intro-track" aria-hidden="true"></div>
+      <div class="intro-lang" role="group" aria-label="介绍语言 / Language">
+        <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" data-action="close" autofocus><b>跳过</b> <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="intro-scenes" aria-live="polite" aria-atomic="true">
+      <section class="work-scene" data-backdrop="intro-dawn" data-seconds="11">
+        <img src="images/my/jing-chen.jpg" alt="" width="88" height="88">
+        <h2 lang="en">Jing Chen</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Now">现在</h3>
+            <p data-en="I am a postdoctoral researcher at Chalmers University of Technology in Sweden.">我是瑞典查尔姆斯理工大学（Chalmers）的博士后研究员。</p>
+          </li>
+          <li>
+            <h3 data-en="Doctoral studies">博士研究</h3>
+            <p data-en="I received my Ph.D. in Computer Architecture from Chalmers in 2023, supervised by Prof. Miquel Pericàs. My thesis is on adaptive task scheduling and resource management for energy efficiency in multi-core systems.">2023 年在查尔姆斯理工大学获得计算机体系结构博士学位，导师为 Miquel Pericàs 教授。博士论文研究多核系统中面向能效的自适应任务调度与资源管理。</p>
+          </li>
+          <li>
+            <h3 data-en="Before that">更早之前</h3>
+            <p data-en="I received an M.S. in Computer Engineering from the National University of Defense Technology and a B.S. in Computer Science and Technology from Southwest Jiaotong University.">国防科技大学计算机工程硕士，西南交通大学计算机科学与技术学士。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="footer-rings" data-seconds="15" hidden>
+        <h2 data-en="What I’m working on">我在做什么</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Energy-efficient LLM serving">高能效的大模型推理服务</h3>
+            <p data-en="I study prefill–decode disaggregation on heterogeneous multi-GPU systems, including request routing, DVFS, tensor parallelism, instance scaling and KV-cache management.">在异构多 GPU 系统上研究预填充–解码（prefill–decode）分离式推理，涉及请求路由、DVFS、张量并行、实例伸缩与 KV cache 管理。</p>
+          </li>
+          <li>
+            <h3 data-en="Energy-aware multi-GPU runtimes">能耗感知的多 GPU 任务运行时</h3>
+            <p data-en="I model GPU performance and power, and decide task placement and DVFS jointly to improve both performance and energy efficiency.">对 GPU 的性能与功耗建模，联合决定任务放置与 DVFS，兼顾性能与能效。</p>
+          </li>
+          <li>
+            <h3><a class="intro-project" href="https://dare-riscv.eu/" target="_blank" rel="noopener noreferrer">DARE ↗</a></h3>
+            <p data-en="I work on SYCL compiler development (AdaptiveCpp, OpenMP backend) in DARE, a European supercomputing project.">在欧洲超级计算项目 DARE 中从事 SYCL 编译器开发（AdaptiveCpp，OpenMP 后端）。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="intro-galaxies" data-seconds="12" hidden>
+        <h2 data-en="Recent results">近期成果</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 lang="en">SC26 Workshops</h3>
+            <p data-en="“Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes”, Chicago, November 2026.">论文 “Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes”，2026 年 11 月，芝加哥。</p>
+          </li>
+          <li>
+            <h3 lang="en">ICS 2026</h3>
+            <p data-en="“Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes” was accepted at the ACM International Conference on Supercomputing.">论文 “Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes” 获 ACM 国际超级计算会议接收。</p>
+          </li>
+          <li>
+            <h3 lang="en">PMBS 2025</h3>
+            <p data-en="“ILAN: The Interference- and Locality-Aware NUMA Scheduler” appeared at the PMBS workshop at SC.">论文 “ILAN: The Interference- and Locality-Aware NUMA Scheduler” 发表于 SC 的 PMBS 研讨会。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="footer-fjord" data-seconds="8" hidden>
+        <h2 data-en="Exchange and collaboration">交流合作</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Shared interests">共同的兴趣</h3>
+            <p data-en="If you also work on energy-efficient LLM serving, GPU runtimes, or performance and power modeling, I would be glad to compare notes.">如果你也在研究高能效的大模型推理、GPU 运行时，或性能与功耗建模，很高兴与你交流。</p>
+          </li>
+          <li>
+            <h3 data-en="What I work with">我常用的工具与平台</h3>
+            <p data-en="OpenMP, CUDA and SYCL, targeting CPUs, GPUs and accelerators.">OpenMP、CUDA 与 SYCL，面向 CPU、GPU 和加速器。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="intro-horizon" data-seconds="7" hidden>
+        <h2 data-en="Get in touch">保持联系</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Let’s talk">欢迎来信</h3>
+            <p data-en="Have a question about a paper, or a research idea you would like to discuss? Send me a few lines by email.">对某篇论文有疑问，或有想讨论的研究想法？欢迎发邮件给我。</p>
+          </li>
+          <li>
+            <h3 data-en="Publications">论文列表</h3>
+            <p><span data-en="My papers are listed on ">我的论文可在 </span><a class="intro-project" href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a><span data-en="."> 上查看。</span></p>
+          </li>
+        </ul>
+        <a class="intro-contact" href="mailto:chjing@chalmers.se"><span data-en="Send an email">邮件联系</span> <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <div class="intro-bottom">
+      <div class="intro-algorithm"><span lang="en">Powered by</span> <a target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="intro-controls">
+      <button type="button" data-action="prev" aria-label="Previous slide">←</button>
+      <button type="button" data-action="pause">Pause</button>
+      <button type="button" data-action="next" aria-label="Next slide">→</button>
+    </div>
+    </div>
+  </dialog>
+  <main id="academic-content">
+<section id="news" class="reading-section">
+  <div class="section-line">
+    <h2>News</h2>
+    <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
+  </div>
+  <ul class="updates">
+    <li class="news-entry"><time class="news-date-badge" datetime="2026-11">Nov. 2026</time><span>Paper at the <span class="news-highlight">SC26 Workshops</span> in Chicago: Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes.</span></li>
+    <li class="news-entry"><time class="news-date-badge" datetime="2026">2026</time><span><a href="https://doi.org/10.1145/3797905.3807847" target="_blank" rel="noopener">Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes</a> accepted at <span class="news-highlight">ICS 2026</span>.</span></li>
+    <li class="news-entry"><time class="news-date-badge" datetime="2025">2025</time><span><a href="https://doi.org/10.1145/3731599.3767701" target="_blank" rel="noopener">ILAN: The Interference- and Locality-Aware NUMA Scheduler</a> at <span class="news-highlight">SC-PMBS 2025</span>.</span></li>
+    <li class="news-entry"><time class="news-date-badge" datetime="2024-05">May 2024</time><span>Started as a <span class="news-highlight">postdoctoral researcher</span> at Chalmers University of Technology.</span></li>
+    <li class="news-entry"><time class="news-date-badge" datetime="2024">2024</time><span>Two papers: <a href="https://doi.org/10.1109/IPDPS57955.2024.00036" target="_blank" rel="noopener">SWEEP</a> at <span class="news-highlight">IPDPS 2024</span>, and <a href="https://doi.org/10.1145/3673038.3673121" target="_blank" rel="noopener">co-design of convolutional algorithms and long-vector RISC-V processors</a> at <span class="news-highlight">ICPP 2024</span>.</span></li>
+    <li class="news-entry"><time class="news-date-badge" datetime="2023-11">Nov. 2023</time><span>Completed my <span class="news-highlight">Ph.D. in Computer Architecture</span> at Chalmers University of Technology.</span></li>
+  </ul>
+  <dialog id="news-archive" aria-labelledby="news-archive-title">
+    <div class="archive-panel">
+      <header>
+        <h2 id="news-archive-title">All news</h2>
+        <button type="button" aria-label="Close all news" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <ul class="updates" tabindex="0" aria-label="News archive"></ul>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const list = document.querySelector('#news > .updates');
+      const archive = document.getElementById('news-archive');
+      const fullList = archive.querySelector('.updates');
+      const month = item => item.querySelector('time')?.dateTime || '';
+      const entries = Array.from(list.children).sort((a, b) => month(b).localeCompare(month(a)));
+      list.replaceChildren(...entries);
+      document.getElementById('all-news').addEventListener('click', () => {
+        fullList.replaceChildren(...entries.map(item => item.cloneNode(true)));
+        archive.showModal();
+        fullList.scrollTop = 0;
+      });
+      archive.querySelector('button').addEventListener('click', () => archive.close());
+      archive.addEventListener('click', event => {
+        if (event.target === archive) archive.close();
+      });
+    })();
+  </script>
+</section>
+<section class="reading-section" id="research-heading">
+  <div class="section-line"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
+                    <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
+                  </svg>Google Scholar ↗</a></div>
+  <ul class="paper-key" aria-label="Publication symbols">
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="◆"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" stroke="none"/></svg>First author</li>
+  </ul>
+<!-- Research Interests Tag Filter -->
+          <style>
+            .tag-filter {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin: 16px auto 0;
+              justify-content: center;
+            }
+            .tag-btn {
+              padding: 5px 14px;
+              border-radius: 20px;
+              border: 1px solid rgba(17, 17, 17, 0.18);
+              background: rgba(var(--accent-rgb), 0.06);
+              color: var(--accent-hover);
+              font-size: 13px;
+              cursor: pointer;
+              transition: all 0.2s;
+            }
+            .tag-btn:hover {
+              border-color: rgba(17, 17, 17, 0.36);
+              background: rgba(var(--accent-rgb), 0.1);
+              color: var(--accent-hover);
+            }
+            .tag-btn.active {
+              background: var(--accent);
+              color: #fff;
+              border-color: rgba(17, 17, 17, 0.62);
+              box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.22);
+            }
+            .tag-count {
+              display: inline-block;
+              background: rgba(0,0,0,0.15);
+              color: inherit;
+              font-size: 11px;
+              font-weight: bold;
+              width: 18px;
+              height: 18px;
+              line-height: 18px;
+              border-radius: 50%;
+              text-align: center;
+              margin-left: 5px;
+              vertical-align: middle;
+            }
+            .tag-btn.active .tag-count {
+              background: rgba(255, 255, 255, 0.22);
+              color: #fff;
+            }
+            .tag-btn:not(.active) .tag-count {
+              background: rgba(var(--accent-rgb), 0.14);
+              color: var(--accent-hover);
+            }
+            .publications-table tr[data-tags] > td {
+              border-top: 1px solid rgba(0, 0, 0, 0.14);
+              border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+              background: #fff;
+              padding-top: 14px !important;
+              padding-bottom: 14px !important;
+            }
+            .publications-table tr[data-tags] > td:last-child > p {
+              margin-top: 6px;
+              margin-bottom: 0;
+            }
+            .publications-table tr[data-tags] > td:last-child > p:empty {
+              display: none;
+            }
+            .publications-table tr[data-tags] > td:first-child {
+              border-left: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 8px 0 0 8px;
+              position: relative;
+            }
+            .venue-badge {
+              display: inline-block;
+              padding: 4px 9px;
+              border: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 999px;
+              background: rgba(255, 255, 255, 0.94);
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+              color: #444;
+              font-size: 12px;
+              font-style: italic;
+              font-weight: 700;
+              line-height: 1.2;
+              white-space: nowrap;
+            }
+            .venue-badge.accepted {
+              color: #c62828;
+            }
+            .publications-table tr[data-tags] > td:last-child {
+              border-right: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 0 8px 8px 0;
+              padding-left: 4px !important;
+            }
+            .publications-table tr[data-tags].publication-featured > td {
+              background: var(--highlight);
+            }
+
+            /* Copy confirmation */
+            .toast-message {
+              position: fixed;
+              top: var(--toast-y, 20px);
+              left: var(--toast-x, 50%);
+              transform: translate(-50%, -120%);
+              background: rgba(255, 255, 255, 0.8);
+              color: #333;
+              padding: 8px 16px;
+              border-radius: 20px;
+              box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+              z-index: 2000;
+              opacity: 0;
+              transition: all 0.3s ease;
+              pointer-events: none;
+              border: 1px solid rgba(0,0,0,0.05);
+            }
+            .toast-message.show {
+              opacity: 1;
+              transform: translate(-50%, -135%);
+            }
+          </style>
+
+          <div class="tag-filter" id="tagFilter">
+            <button class="tag-btn active" data-tag="all">All</button>
+            <button class="tag-btn" data-tag="energy">Energy</button>
+            <button class="tag-btn" data-tag="scheduling">Scheduling</button>
+            <button class="tag-btn" data-tag="gpu">GPU</button>
+            <button class="tag-btn" data-tag="multicore">Multicore</button>
+            <button class="tag-btn" data-tag="riscv">RISC-V</button>
+            <button class="tag-btn" data-tag="recsys">Recommenders</button>
+          </div>
+
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              const rows = Array.from(document.querySelectorAll('tr[data-tags]'));
+              const filter = document.getElementById('tagFilter');
+              const toggleRow = document.getElementById('publicationToggleRow');
+              const toggle = document.getElementById('publicationToggle');
+              const maxVisible = 5;
+              let activeTag = 'all';
+              let expanded = false;
+
+              document.querySelectorAll('.tag-btn').forEach(function(btn) {
+                const tag = btn.dataset.tag;
+                const count = tag === 'all' ? rows.length : rows.filter(function(row) {
+                  return row.dataset.tags.split(',').includes(tag);
+                }).length;
+                btn.insertAdjacentHTML('beforeend', '<span class="tag-count">' + count + '</span>');
+              });
+
+              function updatePublications() {
+                const matchingRows = rows.filter(function(row) {
+                  return activeTag === 'all' || row.dataset.tags.split(',').includes(activeTag);
+                });
+
+                rows.forEach(function(row) {
+                  row.style.display = 'none';
+                });
+                matchingRows.forEach(function(row, index) {
+                  if (expanded || index < maxVisible) row.style.display = '';
+                });
+
+                const hasMore = matchingRows.length > maxVisible;
+                toggleRow.style.display = hasMore ? '' : 'none';
+                toggle.textContent = expanded
+                  ? 'Show fewer publications'
+                  : 'Show ' + (matchingRows.length - maxVisible) + ' more publication' + (matchingRows.length - maxVisible === 1 ? '' : 's');
+                toggle.setAttribute('aria-expanded', String(expanded));
+                filter.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag)));
+                document.dispatchEvent(new Event('papers-changed'));
+              }
+
+              filter.addEventListener('click', function(e) {
+                const btn = e.target.closest('.tag-btn');
+                if (!btn) return;
+                document.querySelectorAll('.tag-btn').forEach(function(item) {
+                  item.classList.remove('active');
+                });
+                btn.classList.add('active');
+                activeTag = btn.dataset.tag;
+                expanded = false;
+                updatePublications();
+              });
+
+              toggle.addEventListener('click', function() {
+                expanded = !expanded;
+                updatePublications();
+              });
+
+              updatePublications();
+            });
+
+            function copyText(text, event) {
+              const showToast = () => {
+                const toast = document.getElementById('toast');
+                if (event) {
+                  const margin = 12;
+                  const x = Math.min(Math.max(event.clientX, margin), window.innerWidth - margin);
+                  const y = Math.min(Math.max(event.clientY, 48), window.innerHeight - margin);
+                  toast.style.setProperty('--toast-x', x + 'px');
+                  toast.style.setProperty('--toast-y', y + 'px');
+                }
+                toast.classList.add('show');
+                setTimeout(() => {
+                  toast.classList.remove('show');
+                }, 2000);
+              };
+
+              navigator.clipboard.writeText(text).then(function() {
+                showToast();
+              }).catch(function(err) {
+                // Fallback for browsers without clipboard access.
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                  document.execCommand('copy');
+                  showToast();
+                } catch (err) {
+                  console.error('Copy failed:', err);
+                }
+                document.body.removeChild(textArea);
+              });
+            }
+
+            document.getElementById('email-copy').addEventListener('click', function(e) {
+              e.preventDefault();
+              copyText('chjing@chalmers.se', e);
+            });
+
+          </script>
+
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="resource-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+  <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6M9 17h4"/></symbol>
+  <symbol id="resource-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3z M12 17v4M8 21h8 M7 8h10M7 12h4m3 0h3"/></symbol>
+</svg>
+          <table id="publications" class="publications-table"><tbody>
+            <tr class="no-figure publication-featured" data-tags="energy,scheduling,gpu">
+              <td class="paper-year">2026</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3797905.3807847" target="_blank" rel="noopener"><papertitle>Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes</papertitle></a> <span class="venue-badge accepted">ICS 2026</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">ACM International Conference on Supercomputing</p>
+              <a href="https://doi.org/10.1145/3797905.3807847" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> /
+              <a href="https://arxiv.org/abs/2608.02122" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>arXiv</a>
+              </td>
+            </tr>
+            <tr class="no-figure" data-tags="scheduling,multicore">
+              <td class="paper-year">2025</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3731599.3767701" target="_blank" rel="noopener"><papertitle>ILAN: The Interference- and Locality-Aware NUMA Scheduler</papertitle></a> <span class="venue-badge accepted">SC-PMBS 2025</span>
+                <br>
+                <span>Axel Carlsson</span>,
+                <span>Edvin Mellberg</span>,
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">International Workshop on Performance Modeling, Benchmarking and Simulation of High Performance Computer Systems</p>
+              <a href="https://doi.org/10.1145/3731599.3767701" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure" data-tags="riscv">
+              <td class="paper-year">2024</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3673038.3673121" target="_blank" rel="noopener"><papertitle>Co-Design of Convolutional Algorithms and Long Vector RISC-V Processors for Efficient CNN Model Serving</papertitle></a> <span class="venue-badge accepted">ICPP 2024</span>
+                <br>
+                <span>Sonia Rani Gupta</span>,
+                <span>Nikela Papadopoulou</span>,
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">International Conference on Parallel Processing</p>
+              <a href="https://doi.org/10.1145/3673038.3673121" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
+              <td class="paper-year">2024</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1109/IPDPS57955.2024.00036" target="_blank" rel="noopener"><papertitle>SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs</papertitle></a> <span class="venue-badge accepted">IPDPS 2024</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Madhavan Manivannan</span>,
+                <span>Bhavishya Goel</span>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">IEEE International Parallel &amp; Distributed Processing Symposium</p>
+              <a href="https://doi.org/10.1109/IPDPS57955.2024.00036" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
+              <td class="paper-year">2023</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3605573.3605586" target="_blank" rel="noopener"><papertitle>JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency</papertitle></a> <span class="venue-badge accepted">ICPP 2023</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Madhavan Manivannan</span>,
+                <span>Bhavishya Goel</span>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">International Conference on Parallel Processing</p>
+              <a href="https://doi.org/10.1145/3605573.3605586" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
+              <td class="paper-year">2022</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1109/SBAC-PAD55451.2022.00043" target="_blank" rel="noopener"><papertitle>STEER: Asymmetry-aware Energy Efficient Task Scheduler for Cluster-based Multicore Architectures</papertitle></a> <span class="venue-badge accepted">SBAC-PAD 2022</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Madhavan Manivannan</span>,
+                <span>Bhavishya Goel</span>,
+                <span>Mustafa Abduljabbar</span>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">IEEE International Symposium on Computer Architecture and High Performance Computing</p>
+              <a href="https://doi.org/10.1109/SBAC-PAD55451.2022.00043" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
+              <td class="paper-year">2022</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3510422" target="_blank" rel="noopener"><papertitle>ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes</papertitle></a> <span class="venue-badge accepted">TACO 2022</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Madhavan Manivannan</span>,
+                <span>Mustafa Abduljabbar</span>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">ACM Transactions on Architecture and Code Optimization</p>
+              <a href="https://doi.org/10.1145/3510422" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="recsys,gpu">
+              <td class="paper-year">2021</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1109/TPDS.2021.3064942" target="_blank" rel="noopener"><papertitle>BALS: A Blocked Alternating Least Squares Algorithm for Parallel Matrix Factorization</papertitle></a> <span class="venue-badge accepted">TPDS 2021</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Jianbin Fang</span>,
+                <span>Weifeng Liu</span>,
+                <span>Canqun Yang</span>
+                <br>
+                <p class="paper-venue">IEEE Transactions on Parallel and Distributed Systems</p>
+              <a href="https://doi.org/10.1109/TPDS.2021.3064942" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="scheduling,multicore">
+              <td class="paper-year">2020</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3409390.3409408" target="_blank" rel="noopener"><papertitle>Scheduling Task-parallel Applications in Dynamically Asymmetric Environments</papertitle></a> <span class="venue-badge accepted">ICPPW 2020</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Pirah Noor Soomro</span>,
+                <span>Mustafa Abduljabbar</span>,
+                <span>Madhavan Manivannan</span>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">International Conference on Parallel Processing Workshops, SRMPDS</p>
+              <a href="https://doi.org/10.1145/3409390.3409408" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
+              <td class="paper-year">2019</td>
+              <td>
+                <papertitle>Towards an Energy Aware Task Scheduler for Asymmetric Architectures</papertitle> <span class="venue-badge accepted">MCC 2019</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Madhavan Manivannan</span>,
+                <span>Mustafa Abduljabbar</span>,
+                <span>Miquel Pericàs</span>
+                <br>
+                <p class="paper-venue">Nordic Workshop on Multi-Core Computing</p>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="recsys,gpu,multicore">
+              <td class="paper-year">2018</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1016/j.future.2018.04.071" target="_blank" rel="noopener"><papertitle>clMF: A Fine-Grained and Portable Alternating Least Squares Algorithm for Parallel Matrix Factorization</papertitle></a> <span class="venue-badge accepted">FGCS 2018</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Jianbin Fang</span>,
+                <span>Weifeng Liu</span>,
+                <span>Tao Tang</span>,
+                <span>Canqun Yang</span>
+                <br>
+                <p class="paper-venue">Future Generation Computer Systems</p>
+              <a href="https://doi.org/10.1016/j.future.2018.04.071" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure" data-tags="recsys">
+              <td class="paper-year">2017</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1145/3075564.3077625" target="_blank" rel="noopener"><papertitle>High Performance Coordinate Descent Matrix Factorization for Recommender Systems</papertitle></a> <span class="venue-badge accepted">CF 2017</span>
+                <br>
+                <span>Xi Yang</span>,
+                <span>Jianbin Fang</span>,
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Chengkun Wu</span>,
+                <span>Tao Tang</span>,
+                <span>Kai Lu</span>
+                <br>
+                <p class="paper-venue">ACM International Conference on Computing Frontiers</p>
+              <a href="https://doi.org/10.1145/3075564.3077625" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="recsys,gpu,multicore">
+              <td class="paper-year">2017</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.1109/IPDPSW.2017.91" target="_blank" rel="noopener"><papertitle>Efficient and Portable ALS Matrix Factorization for Recommender Systems</papertitle></a> <span class="venue-badge accepted">IPDPSW 2017</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Jianbin Fang</span>,
+                <span>Weifeng Liu</span>,
+                <span>Tao Tang</span>,
+                <span>Xuhao Chen</span>,
+                <span>Canqun Yang</span>
+                <br>
+                <p class="paper-venue">International Parallel and Distributed Processing Symposium Workshops, ParLearning</p>
+              <a href="https://doi.org/10.1109/IPDPSW.2017.91" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="no-figure publication-featured" data-tags="recsys,multicore">
+              <td class="paper-year">2017</td>
+              <td>
+                <a class="paper-title" href="https://doi.org/10.11896/j.issn.1002-137X.2017.10.013" target="_blank" rel="noopener"><papertitle>Implementation and Performance Evaluation of Recommender Algorithms Based on Multi-/Many-core Platforms</papertitle></a> <span class="venue-badge accepted">Computer Science 2017</span>
+                <br>
+                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <span>Jianbin Fang</span>,
+                <span>Tao Tang</span>,
+                <span>Canqun Yang</span>
+                <br>
+                <p class="paper-venue">Computer Science (journal)</p>
+              <a href="https://doi.org/10.11896/j.issn.1002-137X.2017.10.013" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              </td>
+            </tr>
+            <tr class="publication-toggle-row" id="publicationToggleRow">
+              <td colspan="2">
+                <button class="publication-list-toggle" id="publicationToggle" type="button" aria-expanded="false"></button>
+              </td>
+            </tr>
+
+          </tbody></table>
+          <script>
+            (function() {
+              var rows = document.querySelectorAll('.publications-table tr[data-tags]');
+
+              rows.forEach(function(row, index) {
+                var title = row.querySelector('papertitle');
+                if (!title) return;
+
+                var titleContainer = title.closest('a') || title;
+                var firstBreak = titleContainer.nextElementSibling;
+                  if (firstBreak?.classList.contains('venue-badge')) firstBreak = firstBreak.nextElementSibling;
+                if (!firstBreak || firstBreak.tagName !== 'BR') return;
+
+                var lastBreak = firstBreak.nextElementSibling;
+                while (lastBreak && lastBreak.tagName !== 'BR') {
+                  lastBreak = lastBreak.nextElementSibling;
+                }
+                if (!lastBreak) return;
+
+                var authorNodes = [];
+                var node = firstBreak.nextSibling;
+                while (node && node !== lastBreak) {
+                  authorNodes.push(node);
+                  node = node.nextSibling;
+                }
+
+                var shell = document.createElement('div');
+                shell.className = 'publication-authors-shell';
+                var authors = document.createElement('div');
+                authors.className = 'publication-authors';
+                authors.id = 'publication-authors-' + index;
+                authorNodes.forEach(function(authorNode) {
+                  authors.appendChild(authorNode);
+                });
+
+                var toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'publication-authors-toggle';
+                toggle.textContent = '▶';
+                toggle.setAttribute('aria-controls', authors.id);
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.setAttribute('aria-label', 'Expand author list');
+                toggle.title = 'Expand author list';
+
+                shell.appendChild(authors);
+                shell.appendChild(toggle);
+                firstBreak.parentNode.insertBefore(shell, firstBreak);
+                firstBreak.remove();
+                lastBreak.remove();
+
+                toggle.addEventListener('click', function() {
+                  var expanded = shell.classList.toggle('expanded');
+                  toggle.textContent = expanded ? '▼' : '▶';
+                  toggle.setAttribute('aria-expanded', String(expanded));
+                  toggle.setAttribute('aria-label', expanded ? 'Collapse author list' : 'Expand author list');
+                  toggle.title = expanded ? 'Collapse author list' : 'Expand author list';
+                });
+              });
+
+              function updateAuthorToggles() {
+                document.querySelectorAll('.publication-authors-shell').forEach(function(shell) {
+                  var authors = shell.querySelector('.publication-authors');
+                  var toggle = shell.querySelector('.publication-authors-toggle');
+                  var wasExpanded = shell.classList.contains('expanded');
+                  if (wasExpanded) shell.classList.remove('expanded');
+                  var hasOverflow = authors.scrollHeight > authors.clientHeight + 1;
+                  if (wasExpanded) shell.classList.add('expanded');
+                  toggle.hidden = !hasOverflow;
+                });
+              }
+
+              updateAuthorToggles();
+                document.addEventListener("papers-changed", updateAuthorToggles);
+              var resizeFrame;
+              window.addEventListener('resize', function() {
+                cancelAnimationFrame(resizeFrame);
+                resizeFrame = requestAnimationFrame(updateAuthorToggles);
+              }, { passive: true });
+            })();
+          </script>
+
+        </section>
+<section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <ol class="experience-list">
+            <li class="experience-item">
+              <span class="experience-logo experience-tile" aria-hidden="true">Chalmers</span>
+              <div class="experience-details">
+                <div class="experience-header">
+                  <h3><a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a></h3>
+                  <span class="experience-date"><time datetime="2024-05">2024.05</time> - <span class="experience-current">Present</span></span>
+                </div>
+                <p class="experience-role">Postdoctoral Researcher</p>
+              </div>
+            </li>
+            <li class="experience-item">
+              <span class="experience-logo experience-tile" aria-hidden="true">Chalmers</span>
+              <div class="experience-details">
+                <div class="experience-header">
+                  <h3><a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a></h3>
+                  <span class="experience-date"><time datetime="2023-12">2023.12</time> - <time datetime="2024-04">2024.04</time></span>
+                </div>
+                <p class="experience-role">Research Assistant</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+<section id="education" class="page-section experience-section" aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <ol class="experience-list">
+            <li class="experience-item">
+              <span class="experience-logo experience-tile" aria-hidden="true">Chalmers</span>
+              <div class="experience-details">
+                <div class="experience-header">
+                  <h3><a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a></h3>
+                  <span class="experience-date"><time datetime="2018-08">2018.08</time> - <time datetime="2023-11">2023.11</time></span>
+                </div>
+                <p class="experience-role">Ph.D. in Computer Architecture</p>
+                <p class="experience-mentor">Thesis: Adaptive Task Scheduling and Resource Management Techniques for Energy Efficiency in Multi-core Systems</p>
+                <p class="experience-mentor">Supervisor: Prof. Miquel Pericàs. Co-supervisors: Dr. Madhavan Manivannan, Dr. Bhavishya Goel</p>
+              </div>
+            </li>
+            <li class="experience-item">
+              <span class="experience-logo experience-tile" aria-hidden="true">NUDT</span>
+              <div class="experience-details">
+                <div class="experience-header">
+                  <h3><a href="https://english.nudt.edu.cn/" target="_blank" rel="noopener noreferrer">National University of Defense Technology</a></h3>
+                  <span class="experience-date"><time datetime="2015-09">2015.09</time> - <time datetime="2018-07">2018.07</time></span>
+                </div>
+                <p class="experience-role">M.S. in Computer Engineering</p>
+                <p class="experience-mentor">Thesis: Implementing and Optimizing Alternating Least Squares on Many-Cores</p>
+                <p class="experience-mentor">Supervisor: Prof. Jianbin Fang. Co-supervisor: Prof. Weifeng Liu</p>
+              </div>
+            </li>
+            <li class="experience-item">
+              <span class="experience-logo experience-tile" aria-hidden="true">SWJTU</span>
+              <div class="experience-details">
+                <div class="experience-header">
+                  <h3><a href="https://en.swjtu.edu.cn/" target="_blank" rel="noopener noreferrer">Southwest Jiaotong University</a></h3>
+                  <span class="experience-date"><time datetime="2011-09">2011.09</time> - <time datetime="2015-06">2015.06</time></span>
+                </div>
+                <p class="experience-role">B.S. in Computer Science and Technology</p>
+                <p class="experience-mentor">Thesis: Design of Interest Mining System Based on WEB Text</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+<section id="projects" class="reading-section">
+<h2 id="projects-heading">Projects</h2>
+<ul id="project-list">
+<li><div class="project-row"><span class="project-name">Energy Efficient LLM Disaggregation on Heterogeneous Multi-GPUs</span><span class="project-dates">2025.08 - Present</span><small>Prefill-decode disaggregation, vLLM serving, request routing, DVFS, tensor parallelism, instance scaling, KV-cache management</small></div></li>
+<li><div class="project-row"><span class="project-name">Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes</span><span class="project-dates">2025.04 - Present</span><small>GPU performance and power modeling, NVML kernel profiling, CUDA tasking model, scheduling scheme optimization for performance and energy efficiency</small></div></li>
+<li><a class="project-row" href="https://dare-riscv.eu/" target="_blank" rel="noopener"><span class="project-name">DARE: A new era for supercomputing in Europe</span><span class="project-dates">2025.03 - Present</span><span class="external" aria-hidden="true">↗</span><small>SYCL compiler development (AdaptiveCpp, OpenMP backend)</small></a></li>
+<li><a class="project-row" href="https://eprocessor.eu/" target="_blank" rel="noopener"><span class="project-name">eProcessor: An Open Source Full Stack Ecosystem</span><span class="project-dates">2021.04 - 2025.07</span><span class="external" aria-hidden="true">↗</span><small>Adaptive task scheduling for energy performance trade-offs on multi-core architectures</small></a></li>
+</ul>
+<button type="button" id="more-projects" aria-expanded="false" aria-controls="project-list" hidden>Show all projects</button>
+</section>
+<dialog id="figure-view" aria-label="Publication figure">
+<button type="button" aria-label="Close figure">×</button>
+<img alt="">
+</dialog>
+<section id="service" class="page-section" aria-labelledby="service-title">
+  <h2 id="service-title">Service and Teaching</h2>
+  <dl class="service-list">
+    <div class="service-row">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+        Journal Reviewer
+      </dt>
+      <dd>
+        <span>Journal of Systems Architecture <time datetime="2025">2025</time></span>
+      </dd>
+    </div>
+    <div class="service-row">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 13a6 5 0 0 1 12 0M3 13h18v3H3zM6 16l1 6h10l1-6M19 13V8l2-2"/></svg>
+        Conference Reviewer
+      </dt>
+      <dd>
+        <span>ICS <time datetime="2026">2026</time> <time datetime="2024">2024</time> <time datetime="2023">2023</time></span>
+        <span>SC Workshop Proposals <time datetime="2026">2026</time></span>
+        <span>HIPS (IPDPS workshop) <time datetime="2026">2026</time></span>
+        <span>SCA/HPCAsia <time datetime="2026">2026</time></span>
+        <span>IPDPS <time datetime="2025">2025</time></span>
+        <span>ROSS (SC workshop) <time datetime="2025">2025</time></span>
+        <span>DATE <time datetime="2025">2025</time> <time datetime="2021">2021</time></span>
+        <span>SC <time datetime="2024">2024</time></span>
+        <span>PASC <time datetime="2023">2023</time></span>
+        <span>Euro-Par <time datetime="2022">2022</time></span>
+      </dd>
+    </div>
+    <div class="service-row service-stack">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM12 16v4M8 20h8M7 8h10M7 12h6"/></svg>
+        Teaching Assistant
+      </dt>
+      <dd>
+        <span>High Performance Parallel Programming <time>2018–2025</time></span>
+        <span>Sustainable Computing <time>2021–2022</time></span>
+        <span>Parallel Computer Architecture <time>2018–2021</time></span>
+      </dd>
+    </div>
+    <div class="service-row service-stack">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>
+        Student Supervision
+      </dt>
+      <dd>
+        <span>Joel Andersson, Ph.D. student (co-supervisor) <time>2026–</time><small>Efficient usage of the vector register file in RISC-V vector processors for OpenMP and SYCL runtimes</small></span>
+        <span>Hongguang Chen, Ph.D. student (co-supervisor) <time>2025–</time><small>High-performance OpenMP and SYCL tasking runtime and compiler optimization</small></span>
+        <span>Long Cheng and Yicheng Li, master’s thesis <time>2026–</time></span>
+        <span>Jonathan Sargent, master’s thesis <time>2026–</time></span>
+        <span>Long Cheng, research assistant <time>2025</time><small>KV cache quantization technique in LLMs on GPUs</small></span>
+        <span>Axel Carlsson and Edvin Mellberg, master’s thesis <time>2025</time><small>ILAN: The Interference- and Locality-Aware NUMA Scheduler</small></span>
+        <span>Henrik Andersson and Carl Wiede, master’s thesis <time>2022</time><small>Energy-Performance Balancing Task Scheduler for Asymmetric Platforms</small></span>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<section id="awards" class="page-section" aria-labelledby="awards-title">
+  <h2 id="awards-title">Awards and Honors</h2>
+  <ul tabindex="0" aria-labelledby="awards-title">
+    <li><time>2015</time><span>Outstanding Graduates of Southwest Jiaotong University</span></li>
+    <li><time>2014</time><span>National Scholarship, Southwest Jiaotong University</span></li>
+    <li><time>2013</time><span>Excellent Student Leader, Southwest Jiaotong University</span></li>
+    <li><time>2012</time><span>All-Round Excellence Award, Southwest Jiaotong University</span></li>
+    <li><time>2012</time><span>Award for Outstanding Spiritual and Ethical Conduct, Southwest Jiaotong University</span></li>
+    <li><time>2011–2014</time><span>Annual Outstanding Undergraduate Student Scholarship, Southwest Jiaotong University</span></li>
+  </ul>
+</section>
+  </main>
+
+  <section class="mountain-footer" aria-label="Footer landscape">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
+             onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
+      </picture>
+      <div class="mountain-fallback" style="display:none;"></div>
+      <div class="mountain-content">
+        <h2>Jing Chen</h2>
+        <p class="mountain-sub">Energy-efficient computing for modern parallel systems</p>
+        <div class="mountain-actions">
+          <a href="mailto:chjing@chalmers.se" class="mountain-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Get in touch</span>
+          </a>
+        </div>
+        <p class="mountain-footnote">
+          <span class="mountain-updated">Last updated: <!-- LAST_UPDATED_START -->December 13, 2026<!-- LAST_UPDATED_END -->.</span>
+          <span class="mountain-template">Design based on <a href="https://github.com/w-r-s/w-r-s.github.io" target="_blank" rel="noopener">this template</a>.</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" onclick="scrollToTop()" type="button" title="Back to top" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast-message" role="status">Email copied</div>
+
+  <!-- PDF Modal Overlay -->
+  <style>
+    #pdfModal {
+      display:none;
+      position:fixed;
+      top:0;left:0;
+      width:100%;height:100%;
+      z-index:9999;
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      background:rgba(0,0,0,0.45);
+      justify-content:center;
+      align-items:center;
+      opacity:0;
+      transition:opacity 0.25s ease;
+    }
+    #pdfModal.active { opacity:1; }
+    #pdfModal .pdf-container {
+      position:relative;
+      width:90%;
+      height:90%;
+      max-width:960px;
+      background:rgba(255,255,255,0.88);
+      border-radius:12px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.3);
+      overflow:hidden;
+      transform:scale(0.95);
+      transition:transform 0.25s ease;
+    }
+    #pdfModal.active .pdf-container { transform:scale(1); }
+    #pdfModal .pdf-topbar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      height:40px;
+      padding:0 14px;
+      background:rgba(0,0,0,0.06);
+      border-bottom:1px solid rgba(0,0,0,0.08);
+      font-size:13px;
+      color:#444;
+      user-select:none;
+    }
+    #pdfModal .pdf-topbar span {
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+      max-width:calc(100% - 50px);
+    }
+    #pdfModal .pdf-close-btn {
+      background:none;
+      border:none;
+      font-size:22px;
+      color:#666;
+      cursor:pointer;
+      width:32px;height:32px;
+      border-radius:6px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:background 0.15s, color 0.15s;
+      flex-shrink:0;
+    }
+    #pdfModal .pdf-close-btn:hover {
+      background:rgba(0,0,0,0.1);
+      color:#222;
+    }
+    #pdfModal .pdf-topbar {background:var(--surface);color:var(--ink);gap:12px}
+    #pdfModal .pdf-topbar span {flex:1}
+    #pdfModal .pdf-topbar a {font-size:13px;color:var(--link);white-space:nowrap}
+    #cvPages {height:calc(100% - 41px);overflow:auto;overscroll-behavior:contain;background:#ddd}
+    #cvPages img {display:block;width:100%;height:auto;background:white}
+    #cvPages img + img {margin-top:8px}
+    #pdfModal iframe {
+      width:100%;
+      height:calc(100% - 40px);
+      border:none;
+    }
+    @media (max-width:600px) {
+      #pdfModal .pdf-container {
+        width:98%;
+        height:95%;
+        border-radius:8px;
+      }
+    }
+  </style>
+
+  <div id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-container">
+      <div class="pdf-topbar">
+        <span id="pdfModalTitle"></span>
+        <a id="cvDownload" href="files/Jing_Chen_CV.pdf" download hidden>Download PDF</a>
+        <button class="pdf-close-btn" id="pdfModalClose" aria-label="Close preview" title="Close">&times;</button>
+      </div>
+      <div id="cvPages" data-cv-pages="7" hidden tabindex="0" aria-label="CV pages"></div>
+      <iframe id="pdfModalFrame" title="PDF preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // PDF Modal logic
+    (function() {
+      var modal = document.getElementById('pdfModal');
+      var frame = document.getElementById('pdfModalFrame');
+      var title = document.getElementById('pdfModalTitle');
+      var closeBtn = document.getElementById('pdfModalClose');
+
+      var pages = document.getElementById('cvPages');
+      var download = document.getElementById('cvDownload');
+      var pageCount = Number(pages.dataset.cvPages);
+      var closeTimer, opener;
+      function openPdf(url, link) {
+        clearTimeout(closeTimer);
+        opener = link;
+        // Show filename in topbar
+        var name = decodeURIComponent(url.split('/').pop());
+        title.textContent = name;
+        var isCV = link.href === download.href;
+        pages.hidden = download.hidden = !isCV;
+        frame.hidden = isCV;
+        if (isCV) {
+          title.textContent = 'Jing Chen · CV';
+          if (!pages.childElementCount) {
+            for (var i = 1; i <= pageCount; i++) {
+              var page = new Image();
+              page.alt = 'Jing Chen CV, page ' + i + ' of ' + pageCount;
+              page.src = 'files/cv-pages/page-' + i + '.webp';
+              pages.appendChild(page);
+            }
+          }
+          pages.scrollTop = 0;
+        } else {
+          frame.src = url;
+        }
+        modal.style.display = 'flex';
+        // Trigger reflow then animate in
+        modal.offsetHeight;
+        modal.classList.add('active');
+        closeBtn.focus({preventScroll:true});
+        document.body.style.overflow = 'hidden';
+      }
+      function closePdf() {
+        if (!modal.classList.contains('active')) return;
+        modal.classList.remove('active');
+        if (opener) opener.focus({preventScroll:true});
+        closeTimer = setTimeout(function() {
+          modal.style.display = 'none';
+          frame.removeAttribute('src');
+        }, 250);
+        document.body.style.overflow = '';
+      }
+      closeBtn.addEventListener('click', closePdf);
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closePdf();
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closePdf();
+      });
+
+      // Intercept local PDF links
+      document.addEventListener('click', function(e) {
+        var link = e.target.closest('a[href$=".pdf"]');
+        if (!link || link.hasAttribute('download')) return;
+        var href = link.getAttribute('href');
+        // Only intercept local PDF links (assets/, pdf/), skip external URLs
+        if (href && !href.startsWith('http')) {
+          e.preventDefault();
+          openPdf(href, link);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    // Back to Top
+    (function() {
+      var btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+      }, { passive: true });
+    })();
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  </script>
+  <script>
+    // Pick a different landscape at random each time the page is opened.
+    (function() {
+      var picture = document.getElementById('random-mountain-picture');
+      if (!picture) return;
+
+      var source = picture.querySelector('source');
+      var image = picture.querySelector('img');
+      var landscapes = [
+        {
+          fallback: 'images/experience/background.jpeg',
+          webp: 'images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w'
+        },
+        { fallback: 'images/experience/footer-mountain.webp' },
+        { fallback: 'images/experience/footer-fjord.webp', focus: '32%' },
+        { fallback: 'images/experience/footer-dunes.webp', focus: '63%' },
+        { fallback: 'images/experience/footer-coast.webp', focus: '17%' },
+        { fallback: 'images/experience/footer-rings.webp', focus: '84%' },
+        { fallback: 'images/experience/footer-forest.webp', focus: '30%' },
+        { fallback: 'images/experience/footer-volcano.webp', focus: '86%' },
+        { fallback: 'images/experience/footer-bamboo.webp', focus: '18%' },
+        { fallback: 'images/experience/footer-whale.webp', focus: '22%' }
+      ];
+
+      // Draw without replacement, including across visits in the same browser.
+      const key = 'footer-landscapes-seen-v1';
+      let seen = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved)) seen = saved;
+      } catch (_) { /* Storage may be unavailable or contain invalid JSON. */ }
+
+      let choices = landscapes.filter(item => !seen.includes(item.fallback));
+      if (!choices.length) {
+        const last = seen[seen.length - 1];
+        choices = landscapes.filter(item => item.fallback !== last || landscapes.length === 1);
+        seen = [];
+      }
+      const selected = choices[Math.floor(Math.random() * choices.length)];
+      seen.push(selected.fallback);
+      try {
+        localStorage.setItem(key, JSON.stringify(seen));
+      } catch (_) { /* Keep the selected image even when storage is blocked. */ }
+
+      image.style.objectPosition = (selected.focus || '50%') + ' center';
+      image.src = selected.fallback;
+      if (selected.webp) {
+        source.type = 'image/webp';
+        source.srcset = selected.webp;
+        source.sizes = '100vw';
+      } else {
+        source.removeAttribute('type');
+        source.removeAttribute('srcset');
+        source.removeAttribute('sizes');
+      }
+    })();
+  </script>
+  <script src="assets/academic-glass.js"></script>
+</body>
+</html>
