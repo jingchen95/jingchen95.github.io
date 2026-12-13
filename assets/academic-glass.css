@@ -185,11 +185,31 @@ body .biography a {font:inherit}
 .biography p img {height:.94em;width:auto;vertical-align:-.12em}
 .biography a:has(img) {white-space:nowrap}
 body .glass-monogram {background:none;border:none;box-shadow:none;color:var(--ink);flex:none}
-.glass-monogram canvas {width:44px;height:44px;transition:transform .3s var(--ease)}
-.glass-monogram:is(:hover,:focus-visible) canvas {transform:scale(1.09)}
+/* One CSS pixel inside the mark is one module of its 8 x 8 grid. */
+.glass-monogram svg {width:24px;height:24px;overflow:visible;fill:currentColor}
+@media(prefers-reduced-motion:no-preference) {
+  /* On load the C and J come together: the J lines up with the opening, slides in, then settles. */
+  .mark-c {animation:mark-c .7s .2s var(--ease) backwards}
+  .mark-j {animation:mark-j 1s .3s backwards}
+  .mark-c,.mark-j {transition:translate .35s var(--ease)}
+  /* Pointing at the mark loosens the two parts; pressing locks them again. */
+  .glass-monogram:focus-visible .mark-c {translate:-.5px 0}
+  .glass-monogram:focus-visible .mark-j {translate:1px 0}
+  @media(hover:hover) {
+    .glass-monogram:hover .mark-c {translate:-.5px 0}
+    .glass-monogram:hover .mark-j {translate:1px 0}
+  }
+  .glass-monogram:active :is(.mark-c,.mark-j) {translate:0 0;transition-duration:.12s}
+}
+@keyframes mark-c {from {translate:-1.5px 0;opacity:0}}
+@keyframes mark-j {
+  from {translate:4px -.6px;opacity:0;animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+  70% {translate:0 -.6px;opacity:1;animation-timing-function:ease-in-out}
+  to {translate:0 0}
+}
 @media(max-width:440px) {
   .glass-header {gap:4px;left:6px;right:6px}
-  body .glass-monogram,.glass-monogram canvas,.theme-toggle {width:36px;height:36px}
+  body .glass-monogram,.theme-toggle {width:36px;height:36px}
   body .glass-nav a {padding-inline:5px}
 }
 @media(max-width:365px) {
