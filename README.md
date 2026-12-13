@@ -20,7 +20,7 @@ All of these are in `index.html`. Copy an existing entry and change it.
 - **Publication**: add a `<tr data-tags="...">` to the `#publications` table, newest first.
   - `data-tags` takes a comma-separated list of the `data-tag` values in `#tagFilter`. Counts update automatically.
   - Add the class `publication-featured` for a first-author paper. This shows ◆; all other papers show ◇ (collaboration).
-  - Add `selected` to `data-tags` to list a paper under the "Selected" filter, and add a one-sentence `<p class="paper-highlight">` after `paper-venue`.
+  - Add `selected` to `data-tags` to list a paper under the "Selected" filter, which is shown by default, and add a one-sentence `<p class="paper-highlight">` after `paper-venue`.
   - To show a figure, remove the `no-figure` class and replace the `paper-year` cell with:
 
     ```html

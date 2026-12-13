@@ -156,7 +156,7 @@
           </li>
           <li>
             <h3 data-en="Find the real bottleneck">先找到瓶颈</h3>
-            <p data-en="I measure and analyze first, to see whether the limit is in the architecture or in the execution.">先测量和分析，弄清楚瓶颈在体系结构还是在执行过程，再动手优化。</p>
+            <p data-en="I start with measurement and analysis to understand what limits system performance or efficiency, before deciding what to optimize.">先通过测量和分析，理解什么因素限制了系统的性能或能效，再决定应该优化什么。</p>
           </li>
           <li>
             <h3 data-en="Keep it simple">保持简单</h3>
@@ -392,8 +392,8 @@
           </style>
 
           <div class="tag-filter" id="tagFilter">
-            <button class="tag-btn active" data-tag="all">All</button>
-            <button class="tag-btn" data-tag="selected">Selected</button>
+            <button class="tag-btn active" data-tag="selected">Selected</button>
+            <button class="tag-btn" data-tag="all">All</button>
             <button class="tag-btn" data-tag="energy">Energy</button>
             <button class="tag-btn" data-tag="scheduling">Scheduling</button>
             <button class="tag-btn" data-tag="gpu">GPU</button>
@@ -409,7 +409,7 @@
               const toggleRow = document.getElementById('publicationToggleRow');
               const toggle = document.getElementById('publicationToggle');
               const maxVisible = 5;
-              let activeTag = 'all';
+              let activeTag = 'selected';
               let expanded = false;
 
               document.querySelectorAll('.tag-btn').forEach(function(btn) {
@@ -866,7 +866,7 @@
                   <span class="experience-date"><time datetime="2018">2018</time> - <time datetime="2024">2024</time></span>
                 </div>
                 <p class="experience-role">Ph.D. in Computer Science and Engineering</p>
-                <p class="experience-mentor">Thesis: Adaptive Task Scheduling and Resource Management Techniques for Improving Energy Efficiency on Multi-core Systems</p>
+                <p class="experience-mentor">Thesis: <a href="https://research.chalmers.se/en/publication/540188" target="_blank" rel="noopener noreferrer">Adaptive Task Scheduling and Resource Management Techniques for Improving Energy Efficiency on Multi-core Systems</a></p>
                 <p class="experience-mentor">Supervisor: Prof. Miquel Pericàs. Co-supervisors: Dr. Madhavan Manivannan, Dr. Bhavishya Goel</p>
               </div>
             </li>
@@ -890,7 +890,6 @@
                   <span class="experience-date"><time datetime="2011">2011</time> - <time datetime="2015">2015</time></span>
                 </div>
                 <p class="experience-role">B.S. in Computer Science and Technology</p>
-                <p class="experience-mentor">Thesis: Design of Interest Mining System Based on WEB Text</p>
               </div>
             </li>
           </ol>
@@ -900,11 +899,12 @@
 <h2 id="projects-heading">Projects</h2>
 <h3>Research &amp; Engineering</h3>
 <ul id="research-list" class="project-list">
-<li><div class="project-row"><h4 class="project-name">Energy-Efficient LLM Serving</h4><span class="project-dates">2026.02 - Present</span><p>LLM services have to meet latency targets without wasting GPU energy. I investigate how to balance the two through prefill–decode disaggregation, adaptive GPU frequency control, request scheduling, and SLO-aware resource management.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>LLM inference</span> <span>vLLM</span> <span>KV cache</span> <span>DVFS</span></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Multi-GPU Execution Planning</h4><span class="project-dates">2025.04 - Present</span><p>GPU allocation, task placement, and frequency scaling affect one another, so I study how to plan them jointly. DEFT decides placement and per-GPU frequency together. Ongoing work adds GPU allocation and execution strategies for repeated task-graph workloads.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>CUDA</span> <span>CUDASTF</span> <span>CUDA Graphs</span> <span>DVFS</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1145/3797905.3807847" title="DEFT: Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes" target="_blank" rel="noopener">DEFT (ICS 2026)</a> <a href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" title="Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes" target="_blank" rel="noopener">Placement–residency conflicts (SC-ROSS 2026)</a></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Network-on-Chip Design Exploration</h4><span class="project-dates">2026.06 - Present</span><p>An on-chip interconnect has to be valid, route its traffic well, and fit its hardware area. At InfiniNode, I develop engineering tools that let designers configure an SoC interconnect and examine these properties.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>Network-on-Chip</span> <span>SoC interconnects</span> <span>Architecture modeling</span> <span>Python</span></dd></dl></div></li>
+<li><div class="project-row"><h4 class="project-name">Energy-Efficient LLM Serving</h4><span class="project-dates">2026.02 - Present</span><p>I investigate performance–energy trade-offs in disaggregated LLM serving on heterogeneous multi-GPU systems, focusing on the interaction between phase-specific GPU frequency scaling, request routing, and SLO-aware resource management.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>LLM inference</span> <span>vLLM</span> <span>KV cache</span> <span>DVFS</span></dd></dl></div></li>
+<li><div class="project-row"><h4 class="project-name">Multi-GPU Execution Planning</h4><span class="project-dates">2025.04 - Present</span><p>I investigate the interplay between resource allocation, task placement, execution strategies, and GPU frequency scaling in multi-GPU systems. Building on DEFT, which jointly optimizes task placement and DVFS, my ongoing research explores broader execution planning for repeated task-graph workloads.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>CUDA</span> <span>CUDASTF</span> <span>CUDA Graphs</span> <span>DVFS</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1145/3797905.3807847" title="DEFT: Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes" target="_blank" rel="noopener">DEFT (ICS 2026)</a> <a href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" title="Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes" target="_blank" rel="noopener">Placement–residency conflicts (SC-ROSS 2026)</a></dd></dl></div></li>
+<li><div class="project-row"><h4 class="project-name">Network-on-Chip Design Exploration</h4><span class="project-dates">2026.06 - Present</span><p>I develop engineering tools for Network-on-Chip design exploration, enabling SoC interconnect configuration, design validation, routing and traffic analysis, and hardware area estimation.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>Network-on-Chip</span> <span>SoC interconnects</span> <span>Architecture modeling</span> <span>Python</span></dd></dl></div></li>
 <li><div class="project-row"><h4 class="project-name">Parallel Runtime and Compiler Development</h4><span class="project-dates">2021.12 - Present</span><p>Parallel programs rely on the runtime and compiler to map work onto the hardware. I develop a task scheduler for the OpenMP runtime in LLVM and work on the OpenMP backend of AdaptiveCpp, a SYCL compiler.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>C++</span> <span>OpenMP</span> <span>LLVM</span> <span>SYCL</span> <span>AdaptiveCpp</span></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Adaptive Scheduling for Multicore Systems</h4><span class="project-dates">2018 - 2024</span><p>The energy a task uses depends on which cores run it, how many, and at what CPU and memory frequency. In my Ph.D. research, I built performance and power models and runtime schedulers that choose these settings adaptively.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>Work stealing</span> <span>Performance and power modeling</span> <span>CPU–memory DVFS</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1109/IPDPS57955.2024.00036" title="SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs" target="_blank" rel="noopener">SWEEP (IPDPS 2024)</a> <a href="https://doi.org/10.1145/3605573.3605586" title="JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency" target="_blank" rel="noopener">JOSS (ICPP 2023)</a> <a href="https://doi.org/10.1145/3510422" title="ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes" target="_blank" rel="noopener">ERASE (TACO 2022)</a></dd></dl></div></li>
+<li><div class="project-row"><h4 class="project-name">Adaptive Scheduling for Multicore Systems</h4><span class="project-dates">2018 - 2024</span><p>My Ph.D. research focused on performance and power modeling, adaptive task scheduling, and coordinated resource management for multicore architectures. I developed runtime techniques that exploit task moldability, architectural asymmetry, and CPU–memory DVFS to improve energy efficiency.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>Work stealing</span> <span>Performance and power modeling</span> <span>CPU–memory DVFS</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1109/IPDPS57955.2024.00036" title="SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs" target="_blank" rel="noopener">SWEEP (IPDPS 2024)</a> <a href="https://doi.org/10.1145/3605573.3605586" title="JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency" target="_blank" rel="noopener">JOSS (ICPP 2023)</a> <a href="https://doi.org/10.1145/3510422" title="ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes" target="_blank" rel="noopener">ERASE (TACO 2022)</a></dd></dl></div></li>
+<li><div class="project-row"><h4 class="project-name">Parallel Algorithms and GPU Optimization</h4><span class="project-dates">2016.07 - 2018.02</span><p>I developed parallel algorithms for sparse matrix factorization, focusing on GPU execution efficiency, memory access optimization, data reuse, and portability across heterogeneous computing platforms.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>CUDA</span> <span>OpenCL</span> <span>Sparse matrix computation</span> <span>Parallel algorithms</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1109/TPDS.2021.3064942" title="BALS: Blocked Alternating Least Squares for Parallel Sparse Matrix Factorization on GPUs" target="_blank" rel="noopener">BALS (TPDS 2021)</a> <a href="https://doi.org/10.1016/j.future.2018.04.071" title="clMF: A Fine-Grained and Portable Alternating Least Squares Algorithm for Parallel Matrix Factorization" target="_blank" rel="noopener">clMF (FGCS 2020)</a></dd></dl></div></li>
 </ul>
 <h3>European Projects</h3>
 <p class="project-intro">Collaborative research initiatives I have taken part in at Chalmers, and my role in each.</p>
