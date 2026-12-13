@@ -116,7 +116,7 @@
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
   document.querySelector('#academic-content').addEventListener('pointermove', event => {
     if (motion.matches || event.pointerType !== 'mouse') return;
-    const row = event.target.closest('.news-entry,.experience-item,#project-list li,.service-row,tr[data-tags]');
+    const row = event.target.closest('.news-entry,.experience-item,.project-list li,.service-row,tr[data-tags]');
     if (!row) return;
     const rect = row.getBoundingClientRect();
     const paper = row.hasAttribute('data-tags');

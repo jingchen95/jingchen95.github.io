@@ -20,14 +20,16 @@ All of these are in `index.html`. Copy an existing entry and change it.
 - **Publication**: add a `<tr data-tags="...">` to the `#publications` table, newest first.
   - `data-tags` takes a comma-separated list of the `data-tag` values in `#tagFilter`. Counts update automatically.
   - Add the class `publication-featured` for a first-author paper. This shows ◆; all other papers show ◇ (collaboration).
+  - Add `selected` to `data-tags` to list a paper under the "Selected" filter, and add a one-sentence `<p class="paper-highlight">` after `paper-venue`.
   - To show a figure, remove the `no-figure` class and replace the `paper-year` cell with:
 
     ```html
     <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/NAME.png" alt="NAME figure"><span aria-hidden="true">⤢</span></button></td>
     ```
-- **Project**: add an `<li>` to `#project-list`. Use `<a class="project-row" href="...">` if it has a website, or `<div class="project-row">` if not.
+- **Research & engineering project**: add an `<li>` to `#research-list`, with the problem and your approach, topics, and links to published papers.
+- **European project**: add an `<li>` to `#project-list`. Use `<a class="project-row" href="...">` if it has a website, or `<div class="project-row">` if not.
 - **CV**: replace `files/Jing_Chen_CV.pdf` with a version that has no phone number or street address, then run `scripts/render_cv.sh` to update the pages shown in the CV window. It needs `poppler` and `webp`.
-- **Intro ("Meet me")**: edit the `#intro-story` dialog. The Chinese text goes in the element and the English text in `data-en`.
+- **Intro ("Meet me")**: edit the `#intro-story` dialog. It is a silent slideshow with no audio; `data-seconds` sets how long each slide stays. The Chinese text goes in the element and the English text in `data-en`.
 
 ## Deployment
 
