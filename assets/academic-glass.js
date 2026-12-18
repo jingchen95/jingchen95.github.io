@@ -5,7 +5,7 @@
   const indicator = document.querySelector('.glass-nav-indicator');
   const progress = document.querySelector('.reading-progress');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const surface of document.querySelectorAll('.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop')) {
+  for (const surface of document.querySelectorAll('.glass-nav,.theme-toggle,.portrait-dock,.mountain-actions .mountain-cta,#backToTop')) {
     surface.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || reduced.matches) return;
       const rect = surface.getBoundingClientRect();
@@ -125,17 +125,6 @@
   });
 })();
 
-// Citation count. The JSON is refreshed at deploy time; the badge stays hidden without it.
-(() => {
-  const badge = document.querySelector('#citation-badge');
-  fetch('assets/gs_data_shieldsio.json',{cache:'no-cache'}).then(r => r.json()).then(({message}) => {
-    if (!/^\d+$/.test(message)) return;
-    badge.querySelector('b').textContent = message;
-    badge.setAttribute('aria-label', message + ' citations on Google Scholar');
-    badge.hidden = false;
-  }).catch(() => {});
-})();
-
 // Keep the native cursor hotspot accurate. Only the decorative ring trails it.
 (() => {
   const enabled = matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
@@ -148,6 +137,7 @@
   const position = e => e.clientX + 'px ' + e.clientY + 'px';
   document.addEventListener('pointermove', e => {
     if (!enabled.matches || e.pointerType !== 'mouse' || e.buttons) return hide();
+    if (e.target.closest('.project-diagram')) return hide();
     const interactive = e.target.closest('a[href],button:enabled,summary,[role="button"]');
     if (!interactive && e.target.closest('p,blockquote,input,textarea,[contenteditable="true"],.publication-authors')) return hide();
     ring.style.translate = position(e);
@@ -156,6 +146,7 @@
   }, {passive:true});
   document.addEventListener('pointerdown', e => {
     if (!enabled.matches || e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('.project-diagram')) return;
     const wave = document.createElement('div');
     wave.className = 'pointer-wave';
     wave.setAttribute('aria-hidden', 'true');

@@ -1,64 +1,85 @@
 #!/usr/bin/env python3
-"""Write the Google Scholar citation count as badge JSON.
-
-Usage: python scripts/fetch_scholar.py OUTPUT.json
-
-Uses SerpApi when SERPAPI_KEY is set, otherwise reads Google Scholar directly.
-Exits non-zero, leaving OUTPUT untouched, when no count can be read.
-"""
+"""Refresh the public citation total and optionally render it into the staged page."""
+import argparse
 import json
 import os
-import signal
-import sys
+import re
 from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 AUTHOR_ID = "6qyrCt4AAAAJ"
+LAST_DEPLOY = "https://jingchen95.github.io/assets/gs_data_shieldsio.json"
+
+
+def read_url(url):
+    with urlopen(url, timeout=25) as response:
+        charset = response.headers.get_content_charset() or "utf-8"
+        return response.read().decode(charset, errors="replace")
 
 
 def from_serpapi(key):
-    import requests
-
-    response = requests.get(
-        "https://serpapi.com/search.json",
-        params={"engine": "google_scholar_author", "author_id": AUTHOR_ID, "api_key": key},
-        timeout=30,
-    )
-    if not response.ok:  # raise_for_status() would print the URL, including the key
-        raise RuntimeError(f"SerpApi returned HTTP {response.status_code}")
-    return int(response.json()["cited_by"]["table"][0]["citations"]["all"])
+    params = urlencode(dict(engine="google_scholar_author", author_id=AUTHOR_ID, api_key=key))
+    data = json.loads(read_url("https://serpapi.com/search.json?" + params))
+    return data["cited_by"]["table"][0]["citations"]["all"]
 
 
 def from_scholar():
-    from scholarly import scholarly
-
-    def on_timeout(signum, frame):
-        raise TimeoutError("Google Scholar took longer than 60 seconds")
-
-    signal.signal(signal.SIGALRM, on_timeout)
-    signal.alarm(60)
-    try:
-        scholarly.set_timeout(10)
-        scholarly.set_retries(1)
-        author = scholarly.search_author_id(AUTHOR_ID)
-        scholarly.fill(author, sections=["basics", "indices"])
-    finally:
-        signal.alarm(0)
-    return int(author["citedby"])
+    page = read_url(f"https://scholar.google.com/citations?user={AUTHOR_ID}&hl=en")
+    # Match the first value in the Citations row, before the recent-years total.
+    match = re.search(
+        r'>Citations</a>\s*</td>\s*<td class="gsc_rsb_std">([0-9,]+)</td>', page
+    )
+    if not match:
+        raise ValueError("Missing Scholar citation total")
+    return match[1].replace(",", "")
 
 
-def main():
-    if len(sys.argv) != 2:
-        sys.exit(__doc__)
-    output = Path(sys.argv[1])
+def refresh(output):
     key = os.environ.get("SERPAPI_KEY")
-    citations = from_serpapi(key) if key else from_scholar()
-    if citations <= 0:
-        raise ValueError(f"Implausible citation count: {citations}")
-    tmp = output.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"schemaVersion": 1, "label": "citations", "message": str(citations)}) + "\n")
-    tmp.replace(output)
-    print(f"Citations: {citations}")
+    sources = []
+    if key:
+        sources.append(("SerpApi", lambda: from_serpapi(key)))
+    sources.append(("Google Scholar", from_scholar))
+    sources.append(("previous deployment", lambda: json.loads(read_url(LAST_DEPLOY))["message"]))
+    for label, fetch in sources:
+        try:
+            count = int(fetch())
+            if count <= 0:
+                raise ValueError("Invalid citation count")
+        except Exception as error:
+            # URLs in exception messages may contain the SerpApi key.
+            print(f"{label} unavailable ({type(error).__name__})")
+            continue
+        data = {"schemaVersion": 1, "label": "citations", "message": str(count)}
+        tmp = output.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data) + "\n")
+        tmp.replace(output)
+        print(f"{label}: {count} citations")
+        return label != "previous deployment"
+    print("Using the committed citation count")
+    return False
+
+
+def render(page, count):
+    label = f"{count:,} citation" + ("" if count == 1 else "s")
+    html, replacements = re.subn(
+        r'<span id="citation-count">[^<]*</span>',
+        f'<span id="citation-count">{label}</span>',
+        page.read_text(encoding="utf-8"),
+    )
+    if replacements != 1:
+        raise ValueError("Expected one citation count in the page")
+    page.write_text(html, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--html", type=Path)
+    args = parser.parse_args()
+    refreshed = refresh(args.output)
+    if args.html:
+        render(args.html, int(json.loads(args.output.read_text())["message"]))
+    if not refreshed:
+        raise SystemExit(1)

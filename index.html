@@ -32,7 +32,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="stylesheet.css">
-  <link rel="stylesheet" href="assets/academic-glass.css">
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261218">
+  <link rel="stylesheet" href="assets/research-projects.css">
   <script>
     // Follow the system theme unless the visitor has chosen one with the toggle.
     (() => {
@@ -55,6 +56,7 @@
       <a href="#research-heading">Publications</a>
       <a href="#experience">Experience</a>
       <a href="#projects-heading">Projects</a>
+      <a href="#service">Service</a>
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
@@ -65,18 +67,14 @@
   <aside>
     <div class="portrait-frame">
       <img src="images/my/jing-chen.jpg" width="1024" height="1024" alt="Jing Chen">
-      <nav class="portrait-dock" aria-label="Contact and profiles"><a aria-label="Copy email" data-hint="Copy email" href="mailto:jingchen9140@gmail.com" id="email-copy" class="email-link" title="Click to copy email">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                    <path d="m3 7 9 6 9-6"></path>
-                  </svg></a>
-<a aria-label="CV" data-hint="CV" href="files/Jing_Chen_CV.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
+      <nav class="portrait-dock" aria-label="CV and profiles">
+        <a aria-label="CV" data-hint="View curriculum vitae" href="files/Jing_Chen_CV.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
                     <path d="M14 2v6h6"></path>
                     <path d="M8 13h8"></path>
                     <path d="M8 17h5"></path>
-                  </svg></a>
+                  </svg><span>CV</span></a>
 <a aria-label="Google Scholar" data-hint="Google Scholar" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
@@ -92,8 +90,13 @@
                   </svg></a>
 </nav>
     </div>
-    <div class="profile-meta"><a href="mailto:jingchen9140@gmail.com">jingchen9140@gmail.com</a>
-    <div class="metrics"><a class="citation-badge" id="citation-badge" href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" hidden><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>citations</span><b></b></a></div>
+    <div class="profile-meta">
+      <div class="profile-email">
+        <a href="mailto:jingchen9140@gmail.com">jingchen9140@gmail.com</a>
+        <button id="email-copy" type="button" aria-label="Copy email address" title="Copy email address">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg>
+        </button>
+      </div>
     <div class="intro-launch">
     <button id="intro-play" type="button" aria-haspopup="dialog" aria-controls="intro-story">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -117,9 +120,9 @@
       <button type="button" id="chinese-name" title="Copy my bio in Chinese" aria-label="陈静, copy my bio in Chinese"><span lang="zh-CN">陈静</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
     </div>
     <p class="profile-tagline">Computer Architecture &amp; Systems Optimization</p>
-    <p>I am a postdoctoral researcher at <a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a> in Sweden, where I received my Ph.D. in Computer Science and Engineering in 2024. I also work part-time at <a href="https://infininode.com/" target="_blank" rel="noopener noreferrer">InfiniNode</a> on Network-on-Chip (NoC) design and modeling tools.</p>
-    <p>My work lies at the intersection of computer architecture, high-performance computing, and AI systems. I study how hardware and software interact, develop performance and power models, and design system-level optimization techniques. My experience spans multicore CPUs, heterogeneous multi-GPU systems, and parallel runtime systems.</p>
-    <p>My current research focuses on energy-efficient LLM serving, including prefill–decode disaggregation and GPU resource management, as well as multi-GPU execution planning that jointly considers GPU allocation, task placement, execution strategies, and DVFS.</p>
+    <p>I’m a postdoctoral researcher at <a href="https://www.chalmers.se/en/" target="_blank" rel="noopener noreferrer">Chalmers University of Technology</a> in Sweden, where I earned my Ph.D. in Computer Science and Engineering in 2024. I also work part-time at <a href="https://infininode.com/" target="_blank" rel="noopener noreferrer">InfiniNode</a> on network-on-chip design and modeling tools.</p>
+    <p>My work focuses on understanding and optimizing computing systems through performance and power modeling, hardware-aware resource management, and system-level optimization.</p>
+    <p>My current research explores <a href="#llm-serving">energy-efficient LLM serving</a> and <a href="#gpu-planning">multi-GPU execution</a>, with an emphasis on the interactions between resource allocation, scheduling, and GPU frequency scaling.</p>
   </div>
 </section>
   <dialog id="intro-story" lang="zh-CN" aria-label="认识陈静">
@@ -262,111 +265,19 @@
   </script>
 </section>
 <section class="reading-section" id="research-heading">
-  <div class="section-line"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
-                    <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
-                  </svg>Google Scholar ↗</a></div>
+  <div class="section-line">
+    <h2>Publications</h2>
+    <a class="scholar-link" href="https://scholar.google.com/citations?user=6qyrCt4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+      <span id="citation-count">166 citations</span>
+      <span>Google Scholar <span aria-hidden="true">↗</span></span>
+    </a>
+  </div>
   <ul class="paper-key" aria-label="Publication symbols">
     <li><svg viewBox="0 0 24 24" role="img" aria-label="◆"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" stroke="none"/></svg>First author</li>
     <li><svg viewBox="0 0 24 24" role="img" aria-label="◇"><path pathLength="1" d="M12 3 21 12 12 21 3 12Z"/></svg>Collaboration</li>
   </ul>
 <!-- Research Interests Tag Filter -->
           <style>
-            .tag-filter {
-              display: flex;
-              flex-wrap: wrap;
-              gap: 8px;
-              margin: 16px auto 0;
-              justify-content: center;
-            }
-            .tag-btn {
-              padding: 5px 14px;
-              border-radius: 20px;
-              border: 1px solid rgba(17, 17, 17, 0.18);
-              background: rgba(var(--accent-rgb), 0.06);
-              color: var(--accent-hover);
-              font-size: 13px;
-              cursor: pointer;
-              transition: all 0.2s;
-            }
-            .tag-btn:hover {
-              border-color: rgba(17, 17, 17, 0.36);
-              background: rgba(var(--accent-rgb), 0.1);
-              color: var(--accent-hover);
-            }
-            .tag-btn.active {
-              background: var(--accent);
-              color: #fff;
-              border-color: rgba(17, 17, 17, 0.62);
-              box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.22);
-            }
-            .tag-count {
-              display: inline-block;
-              background: rgba(0,0,0,0.15);
-              color: inherit;
-              font-size: 11px;
-              font-weight: bold;
-              width: 18px;
-              height: 18px;
-              line-height: 18px;
-              border-radius: 50%;
-              text-align: center;
-              margin-left: 5px;
-              vertical-align: middle;
-            }
-            .tag-btn.active .tag-count {
-              background: rgba(255, 255, 255, 0.22);
-              color: #fff;
-            }
-            .tag-btn:not(.active) .tag-count {
-              background: rgba(var(--accent-rgb), 0.14);
-              color: var(--accent-hover);
-            }
-            .publications-table tr[data-tags] > td {
-              border-top: 1px solid rgba(0, 0, 0, 0.14);
-              border-bottom: 1px solid rgba(0, 0, 0, 0.14);
-              background: #fff;
-              padding-top: 14px !important;
-              padding-bottom: 14px !important;
-            }
-            .publications-table tr[data-tags] > td:last-child > p {
-              margin-top: 6px;
-              margin-bottom: 0;
-            }
-            .publications-table tr[data-tags] > td:last-child > p:empty {
-              display: none;
-            }
-            .publications-table tr[data-tags] > td:first-child {
-              border-left: 1px solid rgba(0, 0, 0, 0.14);
-              border-radius: 8px 0 0 8px;
-              position: relative;
-            }
-            .venue-badge {
-              display: inline-block;
-              padding: 4px 9px;
-              border: 1px solid rgba(0, 0, 0, 0.14);
-              border-radius: 999px;
-              background: rgba(255, 255, 255, 0.94);
-              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
-              color: #444;
-              font-size: 12px;
-              font-style: italic;
-              font-weight: 700;
-              line-height: 1.2;
-              white-space: nowrap;
-            }
-            .venue-badge.accepted {
-              color: #c62828;
-            }
-            .publications-table tr[data-tags] > td:last-child {
-              border-right: 1px solid rgba(0, 0, 0, 0.14);
-              border-radius: 0 8px 8px 0;
-              padding-left: 4px !important;
-            }
-            .publications-table tr[data-tags].publication-featured > td {
-              background: var(--highlight);
-            }
-
             /* Copy confirmation */
             .toast-message {
               position: fixed;
@@ -391,7 +302,7 @@
             }
           </style>
 
-          <div class="tag-filter" id="tagFilter">
+          <div class="tag-filter" id="tagFilter" role="group" aria-label="Filter publications">
             <button class="tag-btn active" data-tag="selected">Selected</button>
             <button class="tag-btn" data-tag="all">All</button>
             <button class="tag-btn" data-tag="energy">Energy</button>
@@ -400,6 +311,9 @@
             <button class="tag-btn" data-tag="multicore">Multicore</button>
             <button class="tag-btn" data-tag="riscv">RISC-V</button>
             <button class="tag-btn" data-tag="recsys">Recommenders</button>
+            <select id="topicFilter" aria-label="Filter publications by topic">
+              <option value="" disabled>By topic</option>
+            </select>
           </div>
 
           <script>
@@ -408,68 +322,59 @@
               const filter = document.getElementById('tagFilter');
               const toggleRow = document.getElementById('publicationToggleRow');
               const toggle = document.getElementById('publicationToggle');
-              const maxVisible = 5;
-              let activeTag = 'selected';
-              let expanded = false;
-
-              document.querySelectorAll('.tag-btn').forEach(function(btn) {
+              const topicFilter = document.getElementById('topicFilter');
+              const buttons = filter.querySelectorAll('.tag-btn');
+              buttons.forEach(function(btn) {
                 const tag = btn.dataset.tag;
                 const count = tag === 'all' ? rows.length : rows.filter(function(row) {
                   return row.dataset.tags.split(',').includes(tag);
                 }).length;
+                if (tag !== 'selected' && tag !== 'all') {
+                  topicFilter.add(new Option(btn.textContent + ' (' + count + ')', tag));
+                }
                 btn.insertAdjacentHTML('beforeend', '<span class="tag-count">' + count + '</span>');
               });
 
-              function updatePublications() {
-                const matchingRows = rows.filter(function(row) {
-                  return activeTag === 'all' || row.dataset.tags.split(',').includes(activeTag);
+              function selectTag(activeTag) {
+                rows.forEach(row => {
+                  const matches = activeTag === 'all' || row.dataset.tags.split(',').includes(activeTag);
+                  row.style.display = matches ? '' : 'none';
                 });
-
-                rows.forEach(function(row) {
-                  row.style.display = 'none';
+                toggleRow.style.display = activeTag === 'selected' ? 'none' : '';
+                buttons.forEach(button => {
+                  const active = button.dataset.tag === activeTag;
+                  button.classList.toggle('active', active);
+                  button.setAttribute('aria-pressed', String(active));
                 });
-                matchingRows.forEach(function(row, index) {
-                  if (expanded || index < maxVisible) row.style.display = '';
-                });
-
-                const hasMore = matchingRows.length > maxVisible;
-                toggleRow.style.display = hasMore ? '' : 'none';
-                toggle.textContent = expanded
-                  ? 'Show fewer publications'
-                  : 'Show ' + (matchingRows.length - maxVisible) + ' more publication' + (matchingRows.length - maxVisible === 1 ? '' : 's');
-                toggle.setAttribute('aria-expanded', String(expanded));
-                filter.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag)));
+                topicFilter.value = activeTag === 'selected' || activeTag === 'all' ? '' : activeTag;
                 document.dispatchEvent(new Event('papers-changed'));
               }
 
               filter.addEventListener('click', function(e) {
                 const btn = e.target.closest('.tag-btn');
-                if (!btn) return;
-                document.querySelectorAll('.tag-btn').forEach(function(item) {
-                  item.classList.remove('active');
-                });
-                btn.classList.add('active');
-                activeTag = btn.dataset.tag;
-                expanded = false;
-                updatePublications();
+                if (btn) selectTag(btn.dataset.tag);
               });
+              topicFilter.addEventListener('change', () => selectTag(topicFilter.value));
 
               toggle.addEventListener('click', function() {
-                expanded = !expanded;
-                updatePublications();
+                selectTag('selected');
+                filter.querySelector('[data-tag="selected"]').focus({preventScroll:true});
+                document.getElementById('research-heading').scrollIntoView();
               });
 
-              updatePublications();
+              selectTag('selected');
             });
 
-            function copyText(text, event, message) {
+            async function copyText(text, event, message) {
+              const trigger = event.currentTarget;
               const showToast = () => {
                 const toast = document.getElementById('toast');
                 toast.textContent = message;
                 if (event) {
-                  const margin = 12;
-                  const x = Math.min(Math.max(event.clientX, margin), window.innerWidth - margin);
-                  const y = Math.min(Math.max(event.clientY, 48), window.innerHeight - margin);
+                  const bounds = trigger.getBoundingClientRect();
+                  const margin = 72;
+                  const x = Math.min(Math.max(event.clientX || bounds.left + bounds.width / 2, margin), window.innerWidth - margin);
+                  const y = Math.min(Math.max(event.clientY || bounds.top, 48), window.innerHeight - margin);
                   toast.style.setProperty('--toast-x', x + 'px');
                   toast.style.setProperty('--toast-y', y + 'px');
                 }
@@ -479,27 +384,28 @@
                 }, 2000);
               };
 
-              navigator.clipboard.writeText(text).then(function() {
+              try {
+                await navigator.clipboard.writeText(text);
                 showToast();
-              }).catch(function(err) {
+              } catch {
                 // Fallback for browsers without clipboard access.
                 const textArea = document.createElement("textarea");
                 textArea.value = text;
+                textArea.style.position = 'fixed';
                 document.body.appendChild(textArea);
                 textArea.select();
                 try {
-                  document.execCommand('copy');
-                  showToast();
+                  if (document.execCommand('copy')) showToast();
                 } catch (err) {
                   console.error('Copy failed:', err);
                 }
-                document.body.removeChild(textArea);
-              });
+                textArea.remove();
+                trigger.focus();
+              }
             }
 
             document.getElementById('email-copy').addEventListener('click', function(e) {
-              e.preventDefault();
-              copyText('jingchen9140@gmail.com', e, 'Email copied');
+              copyText(document.querySelector('.profile-email a').textContent, e, 'Email copied');
             });
 
             document.getElementById('chinese-name').addEventListener('click', function(e) {
@@ -515,13 +421,13 @@
 </svg>
           <table id="publications" class="publications-table"><tbody>
             <tr class="no-figure" data-tags="scheduling,gpu">
-              <td class="paper-year">2026</td>
+              <td class="paper-year"><time>2026</time> <span class="venue-badge">SC-ROSS</span></td>
               <td>
-                <a class="paper-title" href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" target="_blank" rel="noopener"><papertitle>Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes</papertitle></a> <span class="venue-badge accepted">SC-ROSS 2026</span>
+                <a class="paper-title" href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" target="_blank" rel="noopener"><papertitle>Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes</papertitle></a>
                 <br>
                 <span>Long Cheng</span>,
                 <span>Yicheng Li</span>,
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Miquel Pericàs</span>
                 <br>
                 <p class="paper-venue">International Workshop on Runtime and Operating Systems for Supercomputers</p>
@@ -529,11 +435,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="selected,energy,scheduling,gpu">
-              <td class="paper-year">2026</td>
+              <td class="paper-year"><time>2026</time> <span class="venue-badge">ICS</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3797905.3807847" target="_blank" rel="noopener"><papertitle>DEFT: Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes</papertitle></a> <span class="venue-badge accepted">ICS 2026</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3797905.3807847" target="_blank" rel="noopener"><papertitle>DEFT: Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Miquel Pericàs</span>
                 <br>
                 <p class="paper-venue">ACM International Conference on Supercomputing</p>
@@ -543,13 +449,13 @@
               </td>
             </tr>
             <tr class="no-figure" data-tags="scheduling,multicore">
-              <td class="paper-year">2025</td>
+              <td class="paper-year"><time>2025</time> <span class="venue-badge">SC-PMBS</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3731599.3767701" target="_blank" rel="noopener"><papertitle>ILAN: The Interference- and Locality-Aware NUMA Scheduler</papertitle></a> <span class="venue-badge accepted">SC-PMBS 2025</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3731599.3767701" target="_blank" rel="noopener"><papertitle>ILAN: The Interference- and Locality-Aware NUMA Scheduler</papertitle></a>
                 <br>
                 <span>Edvin Mellberg</span>,
                 <span>Axel Carlsson</span>,
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Miquel Pericàs</span>
                 <br>
                 <p class="paper-venue">International Workshop on Performance Modeling, Benchmarking and Simulation of High Performance Computer Systems</p>
@@ -557,13 +463,13 @@
               </td>
             </tr>
             <tr class="no-figure" data-tags="riscv">
-              <td class="paper-year">2024</td>
+              <td class="paper-year"><time>2024</time> <span class="venue-badge">ICPP</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3673038.3673121" target="_blank" rel="noopener"><papertitle>Co-Design of Convolutional Algorithms and Long Vector RISC-V Processors for Efficient CNN Model Serving</papertitle></a> <span class="venue-badge accepted">ICPP 2024</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3673038.3673121" target="_blank" rel="noopener"><papertitle>Co-Design of Convolutional Algorithms and Long Vector RISC-V Processors for Efficient CNN Model Serving</papertitle></a>
                 <br>
                 <span>Sonia Rani Gupta</span>,
                 <span>Nikela Papadopoulou</span>,
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Miquel Pericàs</span>
                 <br>
                 <p class="paper-venue">International Conference on Parallel Processing</p>
@@ -571,11 +477,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="selected,energy,scheduling,multicore">
-              <td class="paper-year">2024</td>
+              <td class="paper-year"><time>2024</time> <span class="venue-badge">IPDPS</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1109/IPDPS57955.2024.00036" target="_blank" rel="noopener"><papertitle>SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs</papertitle></a> <span class="venue-badge accepted">IPDPS 2024</span>
+                <a class="paper-title" href="https://doi.org/10.1109/IPDPS57955.2024.00036" target="_blank" rel="noopener"><papertitle>SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Madhavan Manivannan</span>,
                 <span>Bhavishya Goel</span>,
                 <span>Miquel Pericàs</span>
@@ -587,11 +493,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="selected,energy,scheduling,multicore">
-              <td class="paper-year">2023</td>
+              <td class="paper-year"><time>2023</time> <span class="venue-badge">ICPP</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3605573.3605586" target="_blank" rel="noopener"><papertitle>JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency</papertitle></a> <span class="venue-badge accepted">ICPP 2023</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3605573.3605586" target="_blank" rel="noopener"><papertitle>JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Madhavan Manivannan</span>,
                 <span>Bhavishya Goel</span>,
                 <span>Miquel Pericàs</span>
@@ -603,11 +509,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
-              <td class="paper-year">2022</td>
+              <td class="paper-year"><time>2022</time> <span class="venue-badge">SBAC-PAD</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1109/SBAC-PAD55451.2022.00043" target="_blank" rel="noopener"><papertitle>STEER: Asymmetry-aware Energy Efficient Task Scheduler for Cluster-based Multicore Architectures</papertitle></a> <span class="venue-badge accepted">SBAC-PAD 2022</span>
+                <a class="paper-title" href="https://doi.org/10.1109/SBAC-PAD55451.2022.00043" target="_blank" rel="noopener"><papertitle>STEER: Asymmetry-aware Energy Efficient Task Scheduler for Cluster-based Multicore Architectures</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Madhavan Manivannan</span>,
                 <span>Bhavishya Goel</span>,
                 <span>Mustafa Abduljabbar</span>,
@@ -618,11 +524,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="selected,energy,scheduling,multicore">
-              <td class="paper-year">2022</td>
+              <td class="paper-year"><time>2022</time> <span class="venue-badge">TACO</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3510422" target="_blank" rel="noopener"><papertitle>ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes</papertitle></a> <span class="venue-badge accepted">TACO 2022</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3510422" target="_blank" rel="noopener"><papertitle>ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Madhavan Manivannan</span>,
                 <span>Mustafa Abduljabbar</span>,
                 <span>Miquel Pericàs</span>
@@ -634,11 +540,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="selected,recsys,gpu">
-              <td class="paper-year">2021</td>
+              <td class="paper-year"><time>2021</time> <span class="venue-badge">TPDS</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1109/TPDS.2021.3064942" target="_blank" rel="noopener"><papertitle>BALS: Blocked Alternating Least Squares for Parallel Sparse Matrix Factorization on GPUs</papertitle></a> <span class="venue-badge accepted">TPDS 2021</span>
+                <a class="paper-title" href="https://doi.org/10.1109/TPDS.2021.3064942" target="_blank" rel="noopener"><papertitle>BALS: Blocked Alternating Least Squares for Parallel Sparse Matrix Factorization on GPUs</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Jianbin Fang</span>,
                 <span>Weifeng Liu</span>,
                 <span>Canqun Yang</span>
@@ -650,11 +556,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="scheduling,multicore">
-              <td class="paper-year">2020</td>
+              <td class="paper-year"><time>2020</time> <span class="venue-badge">ICPPW</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3409390.3409408" target="_blank" rel="noopener"><papertitle>Scheduling Task-parallel Applications in Dynamically Asymmetric Environments</papertitle></a> <span class="venue-badge accepted">ICPPW 2020</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3409390.3409408" target="_blank" rel="noopener"><papertitle>Scheduling Task-parallel Applications in Dynamically Asymmetric Environments</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Pirah Noor Soomro</span>,
                 <span>Mustafa Abduljabbar</span>,
                 <span>Madhavan Manivannan</span>,
@@ -665,11 +571,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="recsys,gpu,multicore">
-              <td class="paper-year">2020</td>
+              <td class="paper-year"><time>2020</time> <span class="venue-badge">FGCS</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1016/j.future.2018.04.071" target="_blank" rel="noopener"><papertitle>clMF: A Fine-Grained and Portable Alternating Least Squares Algorithm for Parallel Matrix Factorization</papertitle></a> <span class="venue-badge accepted">FGCS 2020</span>
+                <a class="paper-title" href="https://doi.org/10.1016/j.future.2018.04.071" target="_blank" rel="noopener"><papertitle>clMF: A Fine-Grained and Portable Alternating Least Squares Algorithm for Parallel Matrix Factorization</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Jianbin Fang</span>,
                 <span>Weifeng Liu</span>,
                 <span>Tao Tang</span>,
@@ -680,11 +586,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="energy,scheduling,multicore">
-              <td class="paper-year">2019</td>
+              <td class="paper-year"><time>2019</time> <span class="venue-badge">MCC</span></td>
               <td>
-                <papertitle>Towards an Energy Aware Task Scheduler for Asymmetric Architectures</papertitle> <span class="venue-badge accepted">MCC 2019</span>
+                <papertitle>Towards an Energy Aware Task Scheduler for Asymmetric Architectures</papertitle>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Madhavan Manivannan</span>,
                 <span>Mustafa Abduljabbar</span>,
                 <span>Miquel Pericàs</span>
@@ -693,13 +599,13 @@
               </td>
             </tr>
             <tr class="no-figure" data-tags="recsys">
-              <td class="paper-year">2017</td>
+              <td class="paper-year"><time>2017</time> <span class="venue-badge">CF</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1145/3075564.3077625" target="_blank" rel="noopener"><papertitle>High Performance Coordinate Descent Matrix Factorization for Recommender Systems</papertitle></a> <span class="venue-badge accepted">CF 2017</span>
+                <a class="paper-title" href="https://doi.org/10.1145/3075564.3077625" target="_blank" rel="noopener"><papertitle>High Performance Coordinate Descent Matrix Factorization for Recommender Systems</papertitle></a>
                 <br>
                 <span>Xi Yang</span>,
                 <span>Jianbin Fang</span>,
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Chengkun Wu</span>,
                 <span>Tao Tang</span>,
                 <span>Kai Lu</span>
@@ -709,11 +615,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="recsys,gpu,multicore">
-              <td class="paper-year">2017</td>
+              <td class="paper-year"><time>2017</time> <span class="venue-badge">IPDPSW</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.1109/IPDPSW.2017.91" target="_blank" rel="noopener"><papertitle>Efficient and Portable ALS Matrix Factorization for Recommender Systems</papertitle></a> <span class="venue-badge accepted">IPDPSW 2017</span>
+                <a class="paper-title" href="https://doi.org/10.1109/IPDPSW.2017.91" target="_blank" rel="noopener"><papertitle>Efficient and Portable ALS Matrix Factorization for Recommender Systems</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Jianbin Fang</span>,
                 <span>Weifeng Liu</span>,
                 <span>Tao Tang</span>,
@@ -725,11 +631,11 @@
               </td>
             </tr>
             <tr class="no-figure publication-featured" data-tags="recsys,multicore">
-              <td class="paper-year">2017</td>
+              <td class="paper-year"><time>2017</time> <span class="venue-badge">Computer Science</span></td>
               <td>
-                <a class="paper-title" href="https://doi.org/10.11896/j.issn.1002-137X.2017.10.013" target="_blank" rel="noopener"><papertitle>Implementation and Performance Evaluation of Recommender Algorithms Based on Multi-/Many-core Platforms</papertitle></a> <span class="venue-badge accepted">Computer Science 2017</span>
+                <a class="paper-title" href="https://doi.org/10.11896/j.issn.1002-137X.2017.10.013" target="_blank" rel="noopener"><papertitle>Implementation and Performance Evaluation of Recommender Algorithms Based on Multi-/Many-core Platforms</papertitle></a>
                 <br>
-                <strong class="profile-author"><img src="images/my/jing-chen-avatar.jpg" width="15" height="15" alt="">Jing Chen</strong>,
+                <strong class="profile-author">Jing Chen</strong>,
                 <span>Jianbin Fang</span>,
                 <span>Tao Tang</span>,
                 <span>Canqun Yang</span>
@@ -740,7 +646,7 @@
             </tr>
             <tr class="publication-toggle-row" id="publicationToggleRow">
               <td colspan="2">
-                <button class="publication-list-toggle" id="publicationToggle" type="button" aria-expanded="false"></button>
+                <button class="publication-list-toggle" id="publicationToggle" type="button">Back to selected papers ↑</button>
               </td>
             </tr>
 
@@ -755,7 +661,6 @@
 
                 var titleContainer = title.closest('a') || title;
                 var firstBreak = titleContainer.nextElementSibling;
-                  if (firstBreak?.classList.contains('venue-badge')) firstBreak = firstBreak.nextElementSibling;
                 if (!firstBreak || firstBreak.tagName !== 'BR') return;
 
                 var lastBreak = firstBreak.nextElementSibling;
@@ -898,13 +803,281 @@
 <section id="projects" class="reading-section">
 <h2 id="projects-heading">Projects</h2>
 <h3>Research &amp; Engineering</h3>
-<ul id="research-list" class="project-list">
-<li><div class="project-row"><h4 class="project-name">Energy-Efficient LLM Serving</h4><span class="project-dates">2026.02 - Present</span><p>I investigate performance–energy trade-offs in disaggregated LLM serving on heterogeneous multi-GPU systems, focusing on the interaction between phase-specific GPU frequency scaling, request routing, and SLO-aware resource management.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>LLM inference</span> <span>vLLM</span> <span>KV cache</span> <span>DVFS</span></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Multi-GPU Execution Planning</h4><span class="project-dates">2025.04 - Present</span><p>I investigate the interplay between resource allocation, task placement, execution strategies, and GPU frequency scaling in multi-GPU systems. Building on DEFT, which jointly optimizes task placement and DVFS, my ongoing research explores broader execution planning for repeated task-graph workloads.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>CUDA</span> <span>CUDASTF</span> <span>CUDA Graphs</span> <span>DVFS</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1145/3797905.3807847" title="DEFT: Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes" target="_blank" rel="noopener">DEFT (ICS 2026)</a> <a href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" title="Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes" target="_blank" rel="noopener">Placement–residency conflicts (SC-ROSS 2026)</a></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Network-on-Chip Design Exploration</h4><span class="project-dates">2026.06 - Present</span><p>I develop engineering tools for Network-on-Chip design exploration, enabling SoC interconnect configuration, design validation, routing and traffic analysis, and hardware area estimation.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>Network-on-Chip</span> <span>SoC interconnects</span> <span>Architecture modeling</span> <span>Python</span></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Parallel Runtime and Compiler Development</h4><span class="project-dates">2021.12 - Present</span><p>Parallel programs rely on the runtime and compiler to map work onto the hardware. I develop a task scheduler for the OpenMP runtime in LLVM and work on the OpenMP backend of AdaptiveCpp, a SYCL compiler.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>C++</span> <span>OpenMP</span> <span>LLVM</span> <span>SYCL</span> <span>AdaptiveCpp</span></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Adaptive Scheduling for Multicore Systems</h4><span class="project-dates">2018 - 2024</span><p>My Ph.D. research focused on performance and power modeling, adaptive task scheduling, and coordinated resource management for multicore architectures. I developed runtime techniques that exploit task moldability, architectural asymmetry, and CPU–memory DVFS to improve energy efficiency.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>Work stealing</span> <span>Performance and power modeling</span> <span>CPU–memory DVFS</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1109/IPDPS57955.2024.00036" title="SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs" target="_blank" rel="noopener">SWEEP (IPDPS 2024)</a> <a href="https://doi.org/10.1145/3605573.3605586" title="JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency" target="_blank" rel="noopener">JOSS (ICPP 2023)</a> <a href="https://doi.org/10.1145/3510422" title="ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes" target="_blank" rel="noopener">ERASE (TACO 2022)</a></dd></dl></div></li>
-<li><div class="project-row"><h4 class="project-name">Parallel Algorithms and GPU Optimization</h4><span class="project-dates">2016.07 - 2018.02</span><p>I developed parallel algorithms for sparse matrix factorization, focusing on GPU execution efficiency, memory access optimization, data reuse, and portability across heterogeneous computing platforms.</p><dl class="paper-notes"><dt>Topics</dt><dd><span>CUDA</span> <span>OpenCL</span> <span>Sparse matrix computation</span> <span>Parallel algorithms</span></dd><dt>Papers</dt><dd><a href="https://doi.org/10.1109/TPDS.2021.3064942" title="BALS: Blocked Alternating Least Squares for Parallel Sparse Matrix Factorization on GPUs" target="_blank" rel="noopener">BALS (TPDS 2021)</a> <a href="https://doi.org/10.1016/j.future.2018.04.071" title="clMF: A Fine-Grained and Portable Alternating Least Squares Algorithm for Parallel Matrix Factorization" target="_blank" rel="noopener">clMF (FGCS 2020)</a></dd></dl></div></li>
+<ul id="research-list">
+  <li class="research-featured" id="llm-serving">
+    <div class="project-diagram" data-demo="serving">
+      <svg viewBox="0 0 380 157" role="img" aria-label="Prefill processes the prompt. The KV cache passes to the decoder, which generates one token at a time.">
+        <g class="prompt">
+          <rect x="39" y="44" width="11" height="11" rx="2" class="tint"/>
+          <rect x="54" y="44" width="11" height="11" rx="2" class="tint"/>
+          <rect x="69" y="44" width="11" height="11" rx="2" class="tint"/>
+          <rect x="84" y="44" width="11" height="11" rx="2" class="tint"/>
+          <rect x="39" y="59" width="11" height="11" rx="2" class="tint"/>
+          <rect x="54" y="59" width="11" height="11" rx="2" class="tint"/>
+          <rect x="69" y="59" width="11" height="11" rx="2" class="tint"/>
+          <rect x="84" y="59" width="11" height="11" rx="2" class="tint"/>
+          <rect x="39" y="74" width="11" height="11" rx="2" class="tint"/>
+          <rect x="54" y="74" width="11" height="11" rx="2" class="tint"/>
+          <rect x="69" y="74" width="11" height="11" rx="2" class="tint"/>
+          <rect x="84" y="74" width="11" height="11" rx="2" class="tint"/>
+          <rect x="39" y="89" width="11" height="11" rx="2" class="green"/>
+          <rect x="54" y="89" width="11" height="11" rx="2" class="green"/>
+          <rect x="69" y="89" width="11" height="11" rx="2" class="green"/>
+          <rect x="84" y="89" width="11" height="11" rx="2" class="green"/>
+        </g>
+        <path d="M111 72h31m-4 -4 4 4 -4 4" class="edge"/>
+        <g class="cache">
+          <path class="tint" d="M158 83l32 -13 32 13 -32 13Z"/>
+          <path class="core" d="M158 72l32 -13 32 13 -32 13Z"/>
+          <path class="tint" d="M158 61l32 -13 32 13 -32 13Z"/>
+        </g>
+        <path d="M237 72h31m-4 -4 4 4 -4 4" class="edge"/>
+        <rect x="285" y="44" width="56" height="56" rx="7" class="mint"/>
+        <path d="M296 57h33M296 67h24M296 77h16" class="wire"/>
+        <g class="tokens">
+          <rect x="296" y="85" width="7" height="7" rx="1.5" class="on"/>
+          <rect x="306" y="85" width="7" height="7" rx="1.5" class="on"/>
+          <rect x="316" y="85" width="7" height="7" rx="1.5" class="on"/>
+          <rect x="326" y="85" width="7" height="7" rx="1.5" class="green"/>
+        </g>
+        <text x="67" y="129">Prefill</text>
+        <text x="190" y="129">KV cache</text>
+        <text x="313" y="129">Decode</text>
+        <path class="flow" d="M100 72H151"/>
+        <path class="flow" d="M228 72H279"/>
+      </svg>
+    </div>
+    <div>
+      <div class="research-heading">
+        <h4>Energy-Efficient LLM Serving</h4>
+        <span class="project-dates">Feb 2026 – Present</span>
+      </div>
+      <p class="research-question">How should we route requests and set GPU frequencies for prefill and decode to save energy while meeting latency targets?</p>
+      <details>
+        <summary>Research details</summary>
+        <p>I investigate performance–energy trade-offs in disaggregated LLM serving on heterogeneous multi-GPU systems, focusing on the interaction between phase-specific GPU frequency scaling, request routing, and SLO-aware resource management.</p>
+        <p class="research-topics">LLM inference · vLLM · KV cache · DVFS</p>
+      </details>
+    </div>
+  </li>
+  <li class="research-featured" id="gpu-planning">
+    <div class="project-diagram" data-demo="planning">
+      <svg viewBox="0 0 380 157" role="img" aria-label="Task A runs first. Tasks B and C can then run in parallel on separate GPUs, and D waits for both.">
+        <g transform="translate(42 72)">
+          <path d="M0 0 46 -27 92 0 46 27Z M27 -16l-6 0m6 0 -3 5 M27 16l-6 0m6 0 -3 -5 M73 -11l-6 0m6 0 -3 -5 M73 11l-6 0m6 0 -3 5" class="edge"/>
+          <g class="node">
+            <circle cx="0" cy="0" r="11" class="on"/>
+            <text x="0" y="3.5" class="task">A</text>
+          </g>
+          <g class="node">
+            <circle cx="46" cy="-27" r="11" class="on"/>
+            <text x="46" y="-23.5" class="task">B</text>
+          </g>
+          <g class="node">
+            <circle cx="46" cy="27" r="11" class="green"/>
+            <text x="46" y="30.5" class="task">C</text>
+          </g>
+          <g class="node">
+            <circle cx="92" cy="0" r="11" class="green"/>
+            <text x="92" y="3.5" class="task">D</text>
+          </g>
+        </g>
+        <path d="M161 72h34m-4 -4 4 4 -4 4" class="edge"/>
+        <g class="slot">
+          <rect x="219" y="42" width="34" height="24" rx="4" class="on"/>
+          <text x="236.0" y="57" class="task">A</text>
+        </g>
+        <g class="slot">
+          <rect x="257" y="42" width="43" height="24" rx="4" class="on"/>
+          <text x="278.5" y="57" class="task">B</text>
+        </g>
+        <g class="slot">
+          <rect x="257" y="78" width="54" height="24" rx="4" class="green"/>
+          <text x="284.0" y="93" class="task">C</text>
+        </g>
+        <g class="slot">
+          <rect x="315" y="78" width="32" height="24" rx="4" class="green"/>
+          <text x="331.0" y="93" class="task">D</text>
+        </g>
+        <path d="M216 30V110H355M219 72H351" class="wire"/>
+        <text x="88" y="129">Task graph</text>
+        <text x="284" y="129">GPU schedule</text>
+        <path class="sweep" d="M219 34V109"/>
+      </svg>
+    </div>
+    <div>
+      <div class="research-heading">
+        <h4>Multi-GPU Execution Planning</h4>
+        <span class="project-dates">Apr 2025 – Present</span>
+      </div>
+      <p class="research-question">When a task graph runs repeatedly, which GPUs should execute each task, and at what clock speeds?</p>
+      <details>
+        <summary>Research details</summary>
+        <p>I investigate the interplay between resource allocation, task placement, execution strategies, and GPU frequency scaling in multi-GPU systems. Building on DEFT, which jointly optimizes task placement and DVFS, my ongoing research explores broader execution planning for repeated task-graph workloads.</p>
+        <p class="research-topics">CUDA · CUDASTF · CUDA Graphs · DVFS</p>
+      </details>
+      <div class="research-papers">
+        <a href="https://doi.org/10.1145/3797905.3807847" title="DEFT: Joint Task Placement and DVFS for Energy-Efficient Multi-GPU Runtimes" target="_blank" rel="noopener noreferrer">DEFT (ICS 2026)</a>
+        <a href="https://www.computer.org/csdl/proceedings-article/sc-w/2026/122100a198/2lkuDJUzCZq" title="Resolving Placement–Residency Conflicts in Multi-GPU Task-Graph Runtimes" target="_blank" rel="noopener noreferrer">Placement–residency conflicts (SC-ROSS 2026)</a>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="project-diagram" data-demo="routing">
+      <svg viewBox="0 0 160 106" role="img" aria-label="A packet follows a route from the lower left to the upper right of a mesh network.">
+        <path d="M31 19v68 M63 19v68 M95 19v68 M127 19v68 M31 19H127 M31 53H127 M31 87H127" class="wire"/>
+        <path d="M31 87V53H95V19H127" class="edge"/>
+        <rect x="24" y="12" width="14" height="14" rx="3" class="core"/>
+        <rect x="24" y="46" width="14" height="14" rx="3" class="on"/>
+        <rect x="24" y="80" width="14" height="14" rx="3" class="green"/>
+        <rect x="56" y="12" width="14" height="14" rx="3" class="core"/>
+        <rect x="56" y="46" width="14" height="14" rx="3" class="on"/>
+        <rect x="56" y="80" width="14" height="14" rx="3" class="core"/>
+        <rect x="88" y="12" width="14" height="14" rx="3" class="on"/>
+        <rect x="88" y="46" width="14" height="14" rx="3" class="on"/>
+        <rect x="88" y="80" width="14" height="14" rx="3" class="core"/>
+        <rect x="120" y="12" width="14" height="14" rx="3" class="green"/>
+        <rect x="120" y="46" width="14" height="14" rx="3" class="core"/>
+        <rect x="120" y="80" width="14" height="14" rx="3" class="core"/>
+        <path class="flow" d="M31 87V53H95V19H127"/>
+      </svg>
+    </div>
+    <div>
+      <div class="research-heading">
+        <h4>Network-on-Chip Design Exploration</h4>
+        <span class="project-dates">Jun 2026 – Present</span>
+      </div>
+      <p class="research-question">I build tools to configure chip interconnects, check routing, analyze traffic, and estimate hardware area.</p>
+      <details>
+        <summary>Research details</summary>
+        <p>I develop engineering tools for Network-on-Chip design exploration, enabling SoC interconnect configuration, design validation, routing and traffic analysis, and hardware area estimation.</p>
+        <p class="research-topics">Network-on-Chip · SoC interconnects · Architecture modeling · Python</p>
+      </details>
+    </div>
+  </li>
+  <li>
+    <div class="project-diagram" data-demo="compiler">
+      <svg viewBox="0 0 160 106" role="img" aria-label="The runtime distributes work across three workers.">
+        <rect x="23" y="25" width="48" height="56" rx="5" class="core"/>
+        <path d="M33 38h24 M39 48h20 M39 58h14 M33 68h24" class="edge"/>
+        <path d="M71 53h19 V25h16 M90 53h16 M90 53v28h16" class="edge"/>
+        <rect x="106" y="17" width="31" height="16" rx="4" class="on"/>
+        <rect x="106" y="45" width="31" height="16" rx="4" class="tint"/>
+        <rect x="106" y="73" width="31" height="16" rx="4" class="green"/>
+        <path class="flow" d="M71 53H90V25H106"/>
+        <path class="flow" d="M71 53H106"/>
+        <path class="flow" d="M71 53H90V81H106"/>
+      </svg>
+    </div>
+    <div>
+      <div class="research-heading">
+        <h4>Parallel Runtime and Compiler Development</h4>
+        <span class="project-dates">Dec 2021 – Present</span>
+      </div>
+      <p class="research-question">I develop scheduling support for the LLVM OpenMP runtime and work on the OpenMP backend of the AdaptiveCpp SYCL compiler.</p>
+      <details>
+        <summary>Research details</summary>
+        <p>Parallel programs rely on the runtime and compiler to map work onto the hardware. I develop a task scheduler for the OpenMP runtime in LLVM and work on the OpenMP backend of AdaptiveCpp, a SYCL compiler.</p>
+        <p class="research-topics">C++ · OpenMP · LLVM · SYCL · AdaptiveCpp</p>
+      </details>
+    </div>
+  </li>
+  <li>
+    <div class="project-diagram" data-demo="multicore">
+      <svg viewBox="0 0 160 106" role="img" aria-label="Three cores run tasks of different durations in parallel.">
+        <path d="M25 19V88H142" class="wire"/>
+        <rect x="32" y="22" width="36" height="15" rx="2" class="tint"/>
+        <rect x="72" y="22" width="24" height="15" rx="2" class="green"/>
+        <rect x="100" y="22" width="33" height="15" rx="2" class="on"/>
+        <rect x="32" y="44" width="24" height="15" rx="2" class="green"/>
+        <rect x="60" y="44" width="48" height="15" rx="2" class="on"/>
+        <rect x="112" y="44" width="25" height="15" rx="2" class="tint"/>
+        <rect x="32" y="66" width="46" height="15" rx="2" class="on"/>
+        <rect x="82" y="66" width="24" height="15" rx="2" class="tint"/>
+        <rect x="110" y="66" width="15" height="15" rx="2" class="green"/>
+        <path class="sweep" d="M32 17V86"/>
+      </svg>
+    </div>
+    <div>
+      <div class="research-heading">
+        <h4>Adaptive Scheduling for Multicore Systems</h4>
+        <span class="project-dates">2018 – 2024</span>
+      </div>
+      <p class="research-question">My Ph.D. work explored how to save energy by adapting task placement, core counts, and CPU and memory frequencies.</p>
+      <details>
+        <summary>Research details</summary>
+        <p>My Ph.D. research focused on performance and power modeling, adaptive task scheduling, and coordinated resource management for multicore architectures. I developed runtime techniques that exploit task moldability, architectural asymmetry, and CPU–memory DVFS to improve energy efficiency.</p>
+        <p class="research-topics">Work stealing · Performance and power modeling · CPU–memory DVFS</p>
+      </details>
+      <div class="research-papers">
+        <a href="https://doi.org/10.1109/IPDPS57955.2024.00036" title="SWEEP: Adaptive Task Scheduling for Exploring Energy Performance Trade-offs" target="_blank" rel="noopener noreferrer">SWEEP (IPDPS 2024)</a>
+        <a href="https://doi.org/10.1145/3605573.3605586" title="JOSS: Joint Exploration of CPU-Memory DVFS and Task Scheduling for Energy Efficiency" target="_blank" rel="noopener noreferrer">JOSS (ICPP 2023)</a>
+        <a href="https://doi.org/10.1145/3510422" title="ERASE: Energy Efficient Task Mapping and Resource Management for Work Stealing Runtimes" target="_blank" rel="noopener noreferrer">ERASE (TACO 2022)</a>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="project-diagram" data-demo="matrix">
+      <svg viewBox="0 0 160 106" role="img" aria-label="A sparse matrix is approximated by a product of two smaller factors.">
+        <rect x="22" y="19" width="9" height="9" rx="1" class="tint"/>
+        <rect x="22" y="31" width="9" height="9" rx="1" class="on"/>
+        <rect x="22" y="43" width="9" height="9" rx="1" class="tint"/>
+        <rect x="22" y="55" width="9" height="9" rx="1" class="tint"/>
+        <rect x="22" y="67" width="9" height="9" rx="1" class="tint"/>
+        <rect x="22" y="79" width="9" height="9" rx="1" class="on"/>
+        <rect x="34" y="19" width="9" height="9" rx="1" class="tint"/>
+        <rect x="34" y="31" width="9" height="9" rx="1" class="tint"/>
+        <rect x="34" y="43" width="9" height="9" rx="1" class="tint"/>
+        <rect x="34" y="55" width="9" height="9" rx="1" class="tint"/>
+        <rect x="34" y="67" width="9" height="9" rx="1" class="on"/>
+        <rect x="34" y="79" width="9" height="9" rx="1" class="tint"/>
+        <rect x="46" y="19" width="9" height="9" rx="1" class="on"/>
+        <rect x="46" y="31" width="9" height="9" rx="1" class="tint"/>
+        <rect x="46" y="43" width="9" height="9" rx="1" class="on"/>
+        <rect x="46" y="55" width="9" height="9" rx="1" class="tint"/>
+        <rect x="46" y="67" width="9" height="9" rx="1" class="tint"/>
+        <rect x="46" y="79" width="9" height="9" rx="1" class="tint"/>
+        <rect x="58" y="19" width="9" height="9" rx="1" class="tint"/>
+        <rect x="58" y="31" width="9" height="9" rx="1" class="tint"/>
+        <rect x="58" y="43" width="9" height="9" rx="1" class="tint"/>
+        <rect x="58" y="55" width="9" height="9" rx="1" class="on"/>
+        <rect x="58" y="67" width="9" height="9" rx="1" class="tint"/>
+        <rect x="58" y="79" width="9" height="9" rx="1" class="tint"/>
+        <rect x="70" y="19" width="9" height="9" rx="1" class="tint"/>
+        <rect x="70" y="31" width="9" height="9" rx="1" class="on"/>
+        <rect x="70" y="43" width="9" height="9" rx="1" class="tint"/>
+        <rect x="70" y="55" width="9" height="9" rx="1" class="tint"/>
+        <rect x="70" y="67" width="9" height="9" rx="1" class="on"/>
+        <rect x="70" y="79" width="9" height="9" rx="1" class="tint"/>
+        <rect x="82" y="19" width="9" height="9" rx="1" class="tint"/>
+        <rect x="82" y="31" width="9" height="9" rx="1" class="tint"/>
+        <rect x="82" y="43" width="9" height="9" rx="1" class="tint"/>
+        <rect x="82" y="55" width="9" height="9" rx="1" class="tint"/>
+        <rect x="82" y="67" width="9" height="9" rx="1" class="tint"/>
+        <rect x="82" y="79" width="9" height="9" rx="1" class="on"/>
+        <path d="M99 48q3 -3 6 0t6 0 M99 55q3 -3 6 0t6 0" class="edge"/>
+        <rect x="119" y="19" width="8" height="69" rx="1" class="factor green"/>
+        <rect x="131" y="19" width="24" height="8" rx="1" class="factor on"/>
+        <path class="sweep" d="M21 19H92"/>
+      </svg>
+    </div>
+    <div>
+      <div class="research-heading">
+        <h4>Parallel Algorithms and GPU Optimization</h4>
+        <span class="project-dates">Jul 2016 – Feb 2018</span>
+      </div>
+      <p class="research-question">I developed parallel algorithms for sparse matrix factorization, focusing on data reuse and memory access on GPUs.</p>
+      <details>
+        <summary>Research details</summary>
+        <p>I developed parallel algorithms for sparse matrix factorization, focusing on GPU execution efficiency, memory access optimization, data reuse, and portability across heterogeneous computing platforms.</p>
+        <p class="research-topics">CUDA · OpenCL · Sparse matrix computation · Parallel algorithms</p>
+      </details>
+      <div class="research-papers">
+        <a href="https://doi.org/10.1109/TPDS.2021.3064942" title="BALS: Blocked Alternating Least Squares for Parallel Sparse Matrix Factorization on GPUs" target="_blank" rel="noopener noreferrer">BALS (TPDS 2021)</a>
+        <a href="https://doi.org/10.1016/j.future.2018.04.071" title="clMF: A Fine-Grained and Portable Alternating Least Squares Algorithm for Parallel Matrix Factorization" target="_blank" rel="noopener noreferrer">clMF (FGCS 2020)</a>
+      </div>
+    </div>
+  </li>
 </ul>
 <h3>European Projects</h3>
 <p class="project-intro">Collaborative research initiatives I have taken part in at Chalmers, and my role in each.</p>
@@ -923,33 +1096,52 @@
 <section id="service" class="page-section" aria-labelledby="service-title">
   <h2 id="service-title">Service and Teaching</h2>
   <dl class="service-list">
-    <div class="service-row">
+    <div class="service-row service-years">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M15 10l2.5 2.5L22 7.5"/></svg>
+        Program Committee Member
+      </dt>
+      <dd>
+        <time datetime="2027">2027</time>
+        <span class="committee-links">
+          <a href="https://www.date-conference.com/tpc" target="_blank" rel="noopener noreferrer">DATE</a>
+          <a href="https://www.computingfrontiers.org/2027/" target="_blank" rel="noopener noreferrer">Computing Frontiers</a>
+          <a href="https://sc27.supercomputing.org/" target="_blank" rel="noopener noreferrer">SC</a>
+        </span>
+      </dd>
+    </div>
+    <div class="service-row service-years">
       <dt>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
         Journal Reviewer
       </dt>
       <dd>
-        <span>ACM TACO <time datetime="2026">2026</time></span>
-        <span>SN Computer Science <time datetime="2026">2026</time></span>
-        <span>Journal of Systems Architecture <time datetime="2025">2025</time></span>
+        <time datetime="2026">2026</time>
+        <span>ACM TACO, SN Computer Science</span>
+        <time datetime="2025">2025</time>
+        <span>Journal of Systems Architecture</span>
       </dd>
     </div>
-    <div class="service-row">
+    <div class="service-row service-years">
       <dt>
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 13a6 5 0 0 1 12 0M3 13h18v3H3zM6 16l1 6h10l1-6M19 13V8l2-2"/></svg>
         Conference Reviewer
       </dt>
       <dd>
-        <span>IPDPS <time datetime="2027">2027</time> <time datetime="2025">2025</time></span>
-        <span>DATE <time datetime="2027">2027</time> <time datetime="2025">2025</time> <time datetime="2021">2021</time></span>
-        <span>ICS <time datetime="2026">2026</time> <time datetime="2024">2024</time> <time datetime="2023">2023</time></span>
-        <span>SC Workshop Proposals <time datetime="2026">2026</time></span>
-        <span>HIPS (IPDPS workshop) <time datetime="2026">2026</time></span>
-        <span>SCA/HPCAsia <time datetime="2026">2026</time></span>
-        <span>ROSS (SC workshop) <time datetime="2025">2025</time></span>
-        <span>SC <time datetime="2024">2024</time></span>
-        <span>PASC <time datetime="2023">2023</time></span>
-        <span>Euro-Par <time datetime="2022">2022</time></span>
+        <time datetime="2027">2027</time>
+        <span>IPDPS</span>
+        <time datetime="2026">2026</time>
+        <span>ICS, SC Workshop Proposals, HIPS (IPDPS workshop), SCA/HPCAsia</span>
+        <time datetime="2025">2025</time>
+        <span>IPDPS, DATE, ROSS (SC workshop)</span>
+        <time datetime="2024">2024</time>
+        <span>ICS, SC</span>
+        <time datetime="2023">2023</time>
+        <span>ICS, PASC</span>
+        <time datetime="2022">2022</time>
+        <span>Euro-Par</span>
+        <time datetime="2021">2021</time>
+        <span>DATE</span>
       </dd>
     </div>
     <div class="service-row service-stack">
@@ -1011,8 +1203,8 @@
         <p class="mountain-sub">Computer architecture and systems optimization</p>
         <div class="mountain-actions">
           <a href="mailto:jingchen9140@gmail.com" class="mountain-cta">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            <span>Get in touch</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg>
+            <span>Email me</span>
           </a>
         </div>
         <p class="mountain-footnote">
@@ -1032,103 +1224,24 @@
 
   <div id="toast" class="toast-message" role="status"></div>
 
-  <!-- PDF Modal Overlay -->
-  <style>
-    #pdfModal {
-      display:none;
-      position:fixed;
-      top:0;left:0;
-      width:100%;height:100%;
-      z-index:9999;
-      backdrop-filter:blur(14px);
-      -webkit-backdrop-filter:blur(14px);
-      background:rgba(0,0,0,0.45);
-      justify-content:center;
-      align-items:center;
-      opacity:0;
-      transition:opacity 0.25s ease;
-    }
-    #pdfModal.active { opacity:1; }
-    #pdfModal .pdf-container {
-      position:relative;
-      width:90%;
-      height:90%;
-      max-width:960px;
-      background:rgba(255,255,255,0.88);
-      border-radius:12px;
-      box-shadow:0 8px 32px rgba(0,0,0,0.3);
-      overflow:hidden;
-      transform:scale(0.95);
-      transition:transform 0.25s ease;
-    }
-    #pdfModal.active .pdf-container { transform:scale(1); }
-    #pdfModal .pdf-topbar {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      height:40px;
-      padding:0 14px;
-      background:rgba(0,0,0,0.06);
-      border-bottom:1px solid rgba(0,0,0,0.08);
-      font-size:13px;
-      color:#444;
-      user-select:none;
-    }
-    #pdfModal .pdf-topbar span {
-      overflow:hidden;
-      text-overflow:ellipsis;
-      white-space:nowrap;
-      max-width:calc(100% - 50px);
-    }
-    #pdfModal .pdf-close-btn {
-      background:none;
-      border:none;
-      font-size:22px;
-      color:#666;
-      cursor:pointer;
-      width:32px;height:32px;
-      border-radius:6px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      transition:background 0.15s, color 0.15s;
-      flex-shrink:0;
-    }
-    #pdfModal .pdf-close-btn:hover {
-      background:rgba(0,0,0,0.1);
-      color:#222;
-    }
-    #pdfModal .pdf-topbar {background:var(--surface);color:var(--ink);gap:12px}
-    #pdfModal .pdf-topbar span {flex:1}
-    #pdfModal .pdf-topbar a {font-size:13px;color:var(--link);white-space:nowrap}
-    #cvPages {height:calc(100% - 41px);overflow:auto;overscroll-behavior:contain;background:#ddd}
-    #cvPages img {display:block;width:100%;height:auto;background:white}
-    #cvPages img + img {margin-top:8px}
-    #pdfModal iframe {
-      width:100%;
-      height:calc(100% - 40px);
-      border:none;
-    }
-    @media (max-width:600px) {
-      #pdfModal .pdf-container {
-        width:98%;
-        height:95%;
-        border-radius:8px;
-      }
-    }
-  </style>
-
-  <div id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+  <!-- CV and PDF preview -->
+  <dialog id="pdfModal" aria-labelledby="pdfModalTitle">
     <div class="pdf-container">
       <div class="pdf-topbar">
         <span id="pdfModalTitle"></span>
-        <a id="cvDownload" href="files/Jing_Chen_CV.pdf" download hidden>Download PDF</a>
-        <button class="pdf-close-btn" id="pdfModalClose" aria-label="Close preview" title="Close">&times;</button>
+        <div id="scaler">
+          <button type="button" aria-label="Zoom out">−</button>
+          <output aria-label="Zoom level">100%</output>
+          <button type="button" aria-label="Zoom in">+</button>
+        </div>
+        <a id="cvOpen" href="files/Jing_Chen_CV.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+        <a id="cvDownload" href="files/Jing_Chen_CV.pdf" download hidden>Download</a>
+        <button class="pdf-close-btn" id="pdfModalClose" autofocus aria-label="Close preview" title="Close">&times;</button>
       </div>
       <div id="cvPages" data-cv-pages="7" hidden tabindex="0" aria-label="CV pages"></div>
       <iframe id="pdfModalFrame" title="PDF preview"></iframe>
     </div>
-  </div>
+  </dialog>
 
   <script>
     // PDF Modal logic
@@ -1141,16 +1254,32 @@
       var pages = document.getElementById('cvPages');
       var download = document.getElementById('cvDownload');
       var pageCount = Number(pages.dataset.cvPages);
-      var closeTimer, opener;
+      const scaler = document.querySelector('#scaler');
+      const [less, more] = scaler.querySelectorAll('button');
+      const level = scaler.querySelector('output');
+      const openLink = document.querySelector('#cvOpen');
+      let zoom = 100;
+      function resizeCV(next) {
+        const ratio = next / zoom;
+        const top = pages.scrollTop * ratio;
+        const left = pages.scrollLeft * ratio;
+        zoom = next;
+        pages.style.setProperty('--size', zoom + '%');
+        pages.scrollTo(left, top);
+        level.textContent = zoom + '%';
+        less.disabled = zoom <= 100;
+        more.disabled = zoom >= 300;
+      }
+      less.onclick = () => resizeCV(zoom - 50);
+      more.onclick = () => resizeCV(zoom + 50);
+
       function openPdf(url, link) {
-        clearTimeout(closeTimer);
-        opener = link;
-        // Show filename in topbar
-        var name = decodeURIComponent(url.split('/').pop());
-        title.textContent = name;
+        openLink.href = url;
+        title.textContent = decodeURIComponent(url.split('/').pop());
         var isCV = link.href === download.href;
         pages.hidden = download.hidden = !isCV;
         frame.hidden = isCV;
+        scaler.hidden = !isCV;
         if (isCV) {
           title.textContent = 'Jing Chen · CV';
           if (!pages.childElementCount) {
@@ -1165,35 +1294,20 @@
         } else {
           frame.src = url;
         }
-        modal.style.display = 'flex';
-        // Trigger reflow then animate in
-        modal.offsetHeight;
-        modal.classList.add('active');
-        closeBtn.focus({preventScroll:true});
-        document.body.style.overflow = 'hidden';
+        modal.showModal();
+        if (isCV) {
+          resizeCV(100);
+          pages.scrollTo(0, 0);
+        }
       }
-      function closePdf() {
-        if (!modal.classList.contains('active')) return;
-        modal.classList.remove('active');
-        if (opener) opener.focus({preventScroll:true});
-        closeTimer = setTimeout(function() {
-          modal.style.display = 'none';
-          frame.removeAttribute('src');
-        }, 250);
-        document.body.style.overflow = '';
-      }
-      closeBtn.addEventListener('click', closePdf);
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal) closePdf();
-      });
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') closePdf();
-      });
+      closeBtn.onclick = () => modal.close();
+      modal.addEventListener('click', event => { if (event.target === modal) modal.close(); });
+      modal.addEventListener('close', () => frame.removeAttribute('src'));
 
       // Intercept local PDF links
       document.addEventListener('click', function(e) {
         var link = e.target.closest('a[href$=".pdf"]');
-        if (!link || link.hasAttribute('download')) return;
+        if (!link || link.target === '_blank' || link.hasAttribute('download') || e.ctrlKey || e.metaKey) return;
         var href = link.getAttribute('href');
         // Only intercept local PDF links (assets/, pdf/), skip external URLs
         if (href && !href.startsWith('http')) {
@@ -1278,6 +1392,8 @@
       }
     })();
   </script>
-  <script src="assets/academic-glass.js"></script>
+
+  <script src="assets/academic-glass.js?v=20261218"></script>
+  <script src="assets/research-projects.js"></script>
 </body>
 </html>

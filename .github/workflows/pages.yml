@@ -39,13 +39,11 @@ jobs:
         timeout-minutes: 4
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
-        run: |
-          python -m pip install --quiet -r scripts/requirements.txt
-          python scripts/fetch_scholar.py _build/assets/gs_data_shieldsio.json
+        run: python scripts/fetch_scholar.py _build/assets/gs_data_shieldsio.json --html _build/index.html
 
       - name: Note a failed citation refresh
         if: steps.scholar.outcome == 'failure'
-        run: echo "::warning title=Citation count not refreshed::Deploying with the committed assets/gs_data_shieldsio.json."
+        run: echo "::warning title=Citation count not refreshed::Deploying the cached citation count. Check the refresh step for the source."
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
